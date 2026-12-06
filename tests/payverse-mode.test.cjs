@@ -32,6 +32,19 @@ test('PayVerse sandbox is not offered on production', () => {
   assert.equal(enabled({ PAYVERSE_MODE: 'sandbox', RAILWAY_ENVIRONMENT_NAME: 'production' }), false);
 });
 
+test('unapproved service prices cannot create checkout plans', () => {
+  const start = source.indexOf('function cleanText(');
+  const end = source.indexOf('function parseCookies(', start);
+  const functions = source.slice(start, end);
+  const planNames = new Map([['basic', 'Plano Basic'], ['standard', 'Plano Standard'], ['all-in', 'Plano All-In']]);
+  const resolve = (env, key) => vm.runInNewContext(`${functions}\nresolvePlan(${JSON.stringify(key)})`, { process: { env }, planNames });
+  assert.equal(resolve({}, 'standard'), null);
+  assert.equal(resolve({ HNG_PRICES_APPROVED: 'true' }, 'standard'), null);
+  assert.equal(resolve({ HNG_PRICES_APPROVED: 'true', HNG_STANDARD_PRICE_BRL: '5480' }, 'standard').amount, 5480);
+  assert.equal(resolve({ RAILWAY_ENVIRONMENT_NAME: 'production' }, 'test-100'), null);
+  assert.equal(resolve({ RAILWAY_ENVIRONMENT_NAME: 'sandbox', PAYVERSE_MODE: 'sandbox' }, 'test-100').amount, 100);
+});
+
 test('PayVerse live requires a separate switch', () => {
   assert.equal(enabled({ PAYVERSE_MODE: 'live', RAILWAY_ENVIRONMENT_NAME: 'production' }), false);
   assert.equal(enabled({ PAYVERSE_MODE: 'live', PAYVERSE_LIVE_ENABLED: 'true', RAILWAY_ENVIRONMENT_NAME: 'sandbox' }), false);

@@ -550,6 +550,187 @@ const I18N = {
   }
 };
 
+// Final public copy. Keep the three language versions aligned with the same plan scope.
+Object.assign(I18N.ko, {
+  'business.name': '상호: 에이치앤지',
+  'business.representative': '대표자명: 김호현',
+  'business.registration': '사업자등록번호: 823-32-01422',
+  'business.phone': '대표번호: +82-10-5561-3505',
+  'business.address': '사업장 주소: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)',
+  'business.category': '업태: 교육서비스업',
+  'business.item': '종목: 기타 교육지원 서비스업',
+  'plans.test100.badge': '샌드박스 테스트',
+  'plans.test100.flag': '서비스 플랜 아님',
+  'plans.test100.title': 'R$100 결제 테스트 상품',
+  'plans.test100.one': '결제 흐름 검증 전용',
+  'plans.test100.two': '베이직·스탠다드·올인 서비스에 포함되지 않음',
+  'plans.test100.three': '샌드박스 검증 전까지 결제 비활성',
+  'plans.test100.newLabel': '테스트 금액',
+  'plans.test100.priceSub': 'BRL · 테스트 환경 전용',
+  'plans.test100.cta': '테스트 결제 준비 중',
+  'plans.test100.ready': 'R$100 샌드박스 결제 테스트',
+  'checkout.sandboxOnly': 'PayVerse 샌드박스 전용 · 실제 서비스 결제가 아닙니다.',
+  'checkout.pending': '주문 {id} · 결제 결과 확인 중',
+  'checkout.paid': '주문 {id} · 샌드박스 결제 확인됨',
+  'checkout.cancelled': '주문 {id} · 결제가 완료되지 않았습니다. 관리자 상태는 대기 중입니다.',
+  'checkout.refundRequest': '이 주문의 환불 요청하기',
+  'pricing.note': '정착 서비스는 베이직·스탠다드·올인 3개 플랜입니다. R$100 상품은 별도 샌드박스 결제 테스트용이며 현재 결제할 수 없습니다.',
+  'footer.privacy': '개인정보처리방침',
+  'contact.paymentsNote': '판매통화는 브라질 헤알(BRL, R$)입니다. 최종 가격 확정과 결제 검증 후 결제 기능을 안내합니다.',
+  'hero.title': '한국 워킹홀리데이, 서울 현지 정착 큐레이션',
+  'hero.highlightHousing': '주거 큐레이션',
+  'hero.highlightJobs': '일자리 큐레이션',
+  'hero.highlightCare': '생활 정착 케어',
+  'hero.panelTitle': '베이직(Basic) — 숙소 제외',
+  'hero.panelBody': '주거·일자리·생활 정착 맞춤 큐레이션 (숙소 제외)',
+  'plans.basic.description': '주거·일자리·생활 정착 맞춤 큐레이션 (숙소 제외)',
+  'hero.panelOne': '주거·일자리·생활 정착 맞춤 큐레이션',
+  'hero.panelTwo': '케어 데이 (외국인등록증 + 계좌 개설)',
+  'hero.panelThree': '유심 개통 지원',
+  'hero.panelFour': '기본 OT',
+  'hero.panelFive': '웰컴패키지 (베이직 전용 키트)',
+  'hero.panelSix': '숙소 제외',
+  'hero.panelButton': '상담하기 ↗',
+  'plans.pricePending': 'R$ 가격 확정 후 안내',
+  'plans.stayFootnote': '* 숙소 입주 시 현장 체크인 동행은 제공되지 않습니다.',
+  'plans.basic.title': '베이직(Basic) — 숙소 제외',
+  'plans.basic.one': '주거·일자리·생활 정착 맞춤 큐레이션',
+  'plans.basic.two': '케어 데이 (외국인등록증 + 계좌 개설)',
+  'plans.basic.three': '유심 개통 지원',
+  'plans.basic.four': '기본 OT',
+  'plans.basic.five': '웰컴패키지 (베이직 전용 키트)',
+  'plans.basic.six': '숙소 제외',
+  'plans.basic.cta': '상담하기',
+  'plans.standard.title': '스탠다드(Standard) — 2주 임시 숙소',
+  'plans.standard.one': '베이직 전체 포함',
+  'plans.standard.two': '입국 직후 2주 기초 임시 숙소',
+  'plans.standard.three': '주거·일자리·생활 정착 맞춤 큐레이션',
+  'plans.standard.four': '스탠다드 웰컴패키지 업그레이드',
+  'plans.standard.cta': '상담하기',
+  'plans.allin.title': '올인(All-In) — 1개월 숙소 + 한국어',
+  'plans.allin.one': '베이직 전체 포함 (2주 임시 숙소 제외)',
+  'plans.allin.two': '서울 1개월 숙소',
+  'plans.allin.three': '한국어 기초 코스 (2주)',
+  'plans.allin.four': '숙소 웰컴패키지 업그레이드',
+  'plans.allin.cta': '상담하기',
+  'pricing.note': '주거·일자리·생활 정착 큐레이션과 기간은 3개 서비스 플랜 공통입니다. R$100 상품은 별도 샌드박스 결제 테스트용이며 현재 결제할 수 없습니다.',
+  'services.copy': '워킹홀리데이 체류자의 목적과 예산에 맞춰 주거·일자리·생활 정착을 서울 현지에서 직접 설계해 드립니다.',
+  'services.one': '맞춤형 취업처 큐레이션',
+  'services.two': '맞춤형 숙소 큐레이션',
+  'partner.instagram': '@ansa.tour',
+  'faq.q1': '한국어를 사용해야 하나요?',
+  'faq.a1': '한국어를 못 하셔도 기본적인 정착 진행은 가능합니다. 다만 더 넓고 좋은 일자리 기회와 성공적인 워킹홀리데이 생활을 위해서는 한국어를 미리 배우시거나, 한국어 수업이 포함된 플랜을 이용하시는 것을 추천합니다.',
+  'faq.q2': '비자가 거절되면 수수료도 같이 환불되나요?',
+  'faq.a2': '공식 비자 거절 통지서를 제출하시고 현지 서비스 개시 전인 경우 H&G 프로그램 비용은 100% 환불됩니다. 단, 결제 시 발생한 PG 결제 수수료와 브라질 현지 IOF 세금 등 제3자 결제 수수료는 환불 대상에서 제외됩니다.',
+  'faq.a3': '초기 1~2개월 생활비는 약 R$ 3,000~5,000을 추천합니다. 여유 있게 시작하려면 약 R$ 10,000을 추천합니다.',
+  'faq.a4': '스탠다드는 입국 직후 2주 임시 숙소, 올인은 서울 1개월 숙소가 포함됩니다. 올인의 한국어 수업은 입국 약 2주 후 시작됩니다.',
+  'payment.iofNote': '해외 카드 결제 시 브라질 IOF(3.5%) 및 카드사 환전 수수료가 별도 부과될 수 있습니다.',
+  'footer.whatsapp': '왓츠앱: +82-10-8652-3504'
+});
+Object.assign(I18N.en, {
+  'business.name': 'Business name: 에이치앤지',
+  'business.representative': 'Representative: 김호현',
+  'business.registration': 'Business registration No.: 823-32-01422',
+  'business.phone': 'Business phone: +82-10-5561-3505',
+  'business.address': 'Registered address: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)',
+  'business.category': 'Business category: Educational services',
+  'business.item': 'Business item: Other educational support services',
+  'plans.test100.badge': 'SANDBOX TEST',
+  'plans.test100.flag': 'NOT A SERVICE PLAN',
+  'plans.test100.title': 'R$100 payment test product',
+  'plans.test100.one': 'For checkout validation only',
+  'plans.test100.two': 'Not included in the Basic, Standard or All-In services',
+  'plans.test100.three': 'Payment disabled until sandbox verification',
+  'plans.test100.newLabel': 'Test amount',
+  'plans.test100.priceSub': 'BRL · test environment only',
+  'plans.test100.cta': 'Test payment coming soon',
+  'plans.test100.ready': 'Test R$100 sandbox checkout',
+  'checkout.sandboxOnly': 'PayVerse sandbox only · not a real service purchase.',
+  'checkout.pending': 'Order {id} · verifying payment result',
+  'checkout.paid': 'Order {id} · sandbox payment verified',
+  'checkout.cancelled': 'Order {id} · payment not completed. Admin status remains pending.',
+  'checkout.refundRequest': 'Request a refund for this order',
+  'pricing.note': 'Basic, Standard and All-In are the three service plans. The R$100 product is a separate sandbox payment test and cannot currently be purchased.',
+  'footer.privacy': 'Privacy Policy',
+  'contact.paymentsNote': 'The sales currency is Brazilian real (BRL, R$). Payment will be available after final prices and payment verification.',
+  'hero.title': 'Korea Working Holiday, curated local settlement in Seoul',
+  'hero.highlightHousing': 'Housing curation', 'hero.highlightJobs': 'Job curation', 'hero.highlightCare': 'Settlement care',
+  'hero.panelTitle': 'Basic — no accommodation', 'hero.panelBody': 'Personalized housing, job and settlement curation (accommodation not included).',
+  'plans.basic.description': 'Personalized housing, job and settlement curation (accommodation not included).',
+  'hero.panelOne': 'Personalized housing, job and settlement curation', 'hero.panelTwo': 'Care Day (ARC + bank account)', 'hero.panelThree': 'SIM activation support', 'hero.panelFour': 'Basic orientation', 'hero.panelFive': 'Basic welcome kit', 'hero.panelSix': 'Accommodation not included', 'hero.panelButton': 'Ask us ↗',
+  'plans.pricePending': 'R$ price to be confirmed', 'plans.stayFootnote': '* In-person accommodation check-in accompaniment is not provided.',
+  'plans.basic.title': 'Basic — no accommodation', 'plans.basic.one': 'Personalized housing, job and settlement curation', 'plans.basic.two': 'Care Day (ARC + bank account)', 'plans.basic.three': 'SIM activation support', 'plans.basic.four': 'Basic orientation', 'plans.basic.five': 'Basic welcome kit', 'plans.basic.six': 'Accommodation not included', 'plans.basic.cta': 'Ask us',
+  'plans.standard.title': 'Standard — 2-week temporary stay', 'plans.standard.one': 'Everything in Basic', 'plans.standard.two': '2 weeks of basic temporary accommodation after arrival', 'plans.standard.three': 'Personalized housing, job and settlement curation', 'plans.standard.four': 'Upgraded Standard welcome kit', 'plans.standard.cta': 'Ask us',
+  'plans.allin.title': 'All-In — 1-month stay + Korean', 'plans.allin.one': 'Everything in Basic (not the Standard 2-week stay)', 'plans.allin.two': '1 month of accommodation in Seoul', 'plans.allin.three': '2-week basic Korean course', 'plans.allin.four': 'Upgraded accommodation welcome kit', 'plans.allin.cta': 'Ask us',
+  'pricing.note': 'Curation and its duration are the same across the three service plans. The separate R$100 sandbox test product cannot currently be purchased.', 'services.copy': 'We design housing, job opportunities and local settlement in Seoul around each Working Holiday visitor’s goals and budget.', 'services.one': 'Personalized job-opportunity curation', 'services.two': 'Personalized housing curation', 'partner.instagram': '@ansa.tour',
+  'faq.q1': 'Do I need to speak Korean?', 'faq.a1': 'You can complete the basic settlement steps without speaking Korean. For wider and better job opportunities and a successful Working Holiday, we recommend learning Korean in advance or choosing a plan with Korean classes.',
+  'faq.q2': 'Are the fees refunded if my visa is denied?', 'faq.a2': 'If you submit an official visa-denial notice before local services begin, the H&G program fee is refunded in full. Third-party payment charges, including PG processing fees and Brazilian IOF tax, are excluded.',
+  'faq.a3': 'We recommend around R$ 3,000–5,000 for the first 1–2 months, or around R$ 10,000 for a more comfortable start.', 'faq.a4': 'Standard includes 2 weeks of temporary accommodation after arrival; All-In includes 1 month of accommodation in Seoul. All-In Korean classes begin about 2 weeks after arrival.',
+  'payment.iofNote': 'International card payments may incur Brazilian IOF (3.5%) and separate card issuer exchange fees.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504'
+});
+Object.assign(I18N.pt, {
+  'business.name': 'Razão social: 에이치앤지',
+  'business.representative': 'Representante: 김호현',
+  'business.registration': 'Registro empresarial: 823-32-01422',
+  'business.phone': 'Telefone da empresa: +82-10-5561-3505',
+  'business.address': 'Endereço registrado: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)',
+  'business.category': 'Ramo: Serviços educacionais',
+  'business.item': 'Atividade: Outros serviços de apoio educacional',
+  'plans.test100.badge': 'TESTE SANDBOX',
+  'plans.test100.flag': 'NÃO É UM PLANO DE SERVIÇO',
+  'plans.test100.title': 'Produto de teste de pagamento R$100',
+  'plans.test100.one': 'Somente para validação do checkout',
+  'plans.test100.two': 'Não faz parte dos serviços Basic, Standard ou All-In',
+  'plans.test100.three': 'Pagamento desativado até validação do sandbox',
+  'plans.test100.newLabel': 'Valor de teste',
+  'plans.test100.priceSub': 'BRL · apenas ambiente de testes',
+  'plans.test100.cta': 'Pagamento de teste em preparação',
+  'plans.test100.ready': 'Testar pagamento sandbox de R$100',
+  'checkout.sandboxOnly': 'Somente sandbox PayVerse · não é compra de serviço real.',
+  'checkout.pending': 'Pedido {id} · verificando pagamento',
+  'checkout.paid': 'Pedido {id} · pagamento sandbox confirmado',
+  'checkout.cancelled': 'Pedido {id} · pagamento não concluído. O status administrativo permanece pendente.',
+  'checkout.refundRequest': 'Solicitar reembolso deste pedido',
+  'pricing.note': 'Basic, Standard e All-In são os três planos de serviço. O produto R$100 é um teste de pagamento sandbox separado e não pode ser comprado no momento.',
+  'footer.privacy': 'Política de Privacidade',
+  'contact.paymentsNote': 'A moeda de venda é o real brasileiro (BRL, R$). O pagamento será disponibilizado após a confirmação dos preços finais e a validação do pagamento.',
+  'hero.title': 'Working Holiday na Coreia, curadoria local para se estabelecer em Seul',
+  'hero.highlightHousing': 'Curadoria de moradia', 'hero.highlightJobs': 'Curadoria de emprego', 'hero.highlightCare': 'Apoio para se estabelecer',
+  'hero.panelTitle': 'Basic — sem hospedagem', 'hero.panelBody': 'Curadoria personalizada de moradia, emprego e adaptação (sem hospedagem).',
+  'plans.basic.description': 'Curadoria personalizada de moradia, emprego e adaptação (sem hospedagem).',
+  'hero.panelOne': 'Curadoria de moradia, emprego e adaptação', 'hero.panelTwo': 'Care Day (registro de estrangeiro + conta bancária)', 'hero.panelThree': 'Apoio para ativar o chip SIM', 'hero.panelFour': 'Orientação inicial (OT)', 'hero.panelFive': 'Kit de boas-vindas Basic', 'hero.panelSix': 'Hospedagem não incluída', 'hero.panelButton': 'Fale conosco ↗',
+  'plans.pricePending': 'Preço em R$ a confirmar', 'plans.stayFootnote': '* Não oferecemos acompanhamento presencial no check-in da hospedagem.',
+  'plans.basic.title': 'Basic — sem hospedagem', 'plans.basic.one': 'Curadoria de moradia, emprego e adaptação', 'plans.basic.two': 'Care Day (registro de estrangeiro + conta bancária)', 'plans.basic.three': 'Apoio para ativar o chip SIM', 'plans.basic.four': 'Orientação inicial (OT)', 'plans.basic.five': 'Kit de boas-vindas Basic', 'plans.basic.six': 'Hospedagem não incluída', 'plans.basic.cta': 'Fale conosco',
+  'plans.standard.title': 'Standard — hospedagem temporária de 2 semanas', 'plans.standard.one': 'Tudo do Basic', 'plans.standard.two': 'Hospedagem temporária básica por 2 semanas após a chegada', 'plans.standard.three': 'Curadoria de moradia, emprego e adaptação', 'plans.standard.four': 'Kit de boas-vindas Standard aprimorado', 'plans.standard.cta': 'Fale conosco',
+  'plans.allin.title': 'All-In — 1 mês de hospedagem + coreano', 'plans.allin.one': 'Tudo do Basic (sem as 2 semanas do Standard)', 'plans.allin.two': '1 mês de hospedagem em Seul', 'plans.allin.three': 'Curso básico de coreano por 2 semanas', 'plans.allin.four': 'Kit de boas-vindas aprimorado para hospedagem', 'plans.allin.cta': 'Fale conosco',
+  'pricing.note': 'A curadoria e sua duração são iguais nos três planos de serviço. O produto de teste sandbox R$100 separado não pode ser comprado no momento.', 'services.copy': 'Planejamos pessoalmente sua moradia, suas oportunidades de emprego e sua adaptação local em Seul conforme seus objetivos e orçamento de Working Holiday.', 'services.one': 'Curadoria personalizada de oportunidades de emprego', 'services.two': 'Curadoria personalizada de moradia', 'partner.instagram': '@ansa.tour',
+  'faq.q1': 'Preciso falar coreano?', 'faq.a1': 'Você pode realizar as etapas básicas de adaptação sem falar coreano. Para ter acesso a oportunidades de emprego mais amplas e melhores e aproveitar bem o Working Holiday, recomendamos aprender coreano antes ou escolher um plano com aulas de coreano.',
+  'faq.q2': 'Se meu visto for negado, a taxa também é reembolsada?', 'faq.a2': 'Com o comunicado oficial de recusa do visto, antes do início dos serviços locais, o valor do programa H&G é reembolsado integralmente. Taxas de terceiros, incluindo a taxa de processamento do PG e o IOF brasileiro, não são reembolsadas.',
+  'faq.a3': 'Recomendamos cerca de R$ 3.000–5.000 para os primeiros 1–2 meses, ou cerca de R$ 10.000 para começar com mais tranquilidade.', 'faq.a4': 'O Standard inclui 2 semanas de hospedagem temporária logo após a chegada; o All-In inclui 1 mês de hospedagem em Seul. As aulas de coreano do All-In começam cerca de 2 semanas após a chegada.',
+  'payment.iofNote': 'Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504'
+});
+Object.assign(I18N.ko, {
+  'pricing.title': '목적과 예산에 맞는 서울 정착 플랜',
+  'pricing.lede': '베이직은 숙소 제외, 스탠다드는 2주 임시 숙소, 올인은 1개월 숙소와 2주 한국어 기초 코스가 포함됩니다.',
+  'services.title': '목적과 예산에 맞춘 현지 큐레이션',
+  'services.four': '비자 거절 시 조건에 따른 프로그램 비용 환불'
+});
+for (const plan of ['basic', 'standard', 'allin']) I18N.ko[`plans.${plan}.newLabel`] = '가격';
+Object.assign(I18N.en, {
+  'pricing.title': 'Choose a Seoul settlement plan for your goals and budget',
+  'pricing.lede': 'Basic excludes accommodation; Standard includes a 2-week temporary stay; All-In includes 1 month of accommodation and a 2-week basic Korean course.',
+  'services.title': 'Local curation shaped around your goals and budget',
+  'services.four': 'Program-fee refund under the visa-denial conditions'
+});
+for (const plan of ['basic', 'standard', 'allin']) I18N.en[`plans.${plan}.newLabel`] = 'Price';
+Object.assign(I18N.pt, {
+  'pricing.title': 'Escolha um plano de adaptação em Seul para seus objetivos e orçamento',
+  'pricing.lede': 'O Basic não inclui hospedagem; o Standard inclui 2 semanas de hospedagem temporária; o All-In inclui 1 mês de hospedagem e 2 semanas de coreano básico.',
+  'services.title': 'Curadoria local conforme seus objetivos e orçamento',
+  'services.four': 'Reembolso do programa conforme as condições para recusa de visto'
+});
+for (const plan of ['basic', 'standard', 'allin']) I18N.pt[`plans.${plan}.newLabel`] = 'Preço';
+
 function normalizeLanguage(value) {
   const key = String(value || '').toLowerCase();
   if (key === 'kr' || key === 'ko-kr') return 'ko';
@@ -565,8 +746,8 @@ function savedLanguage() {
   }
 }
 
-// PT-BR is the default entry language; visitors may still switch languages.
-let language = 'pt';
+// Explicit URL language wins, then the visitor's choice; PT-BR is the default.
+let language = normalizeLanguage(new URLSearchParams(location.search).get('lang')) || savedLanguage() || 'pt';
 const config = window.HNG_CONFIG || {};
 const CHECKOUT_STORAGE_KEY = 'hng-checkout-submissions-v1';
 const dialog = document.querySelector('#application-dialog');
@@ -574,6 +755,29 @@ const form = document.querySelector('#application-form');
 const dialogSuccess = document.querySelector('.dialog-success');
 const checkoutPlanName = document.querySelector('#checkout-plan-name');
 const checkoutAmount = document.querySelector('#checkout-amount');
+const checkoutStatus = document.querySelector('#checkout-status');
+const refundRequestLink = document.querySelector('#refund-request-link');
+
+function showCheckoutStatus(key, orderId = '') {
+  if (!checkoutStatus) return;
+  checkoutStatus.hidden = false;
+  checkoutStatus.textContent = (I18N[language][key] || '').replace('{id}', orderId);
+}
+
+async function enableSandboxTestIfAvailable() {
+  const button = document.querySelector('#sandbox-test-button');
+  if (!button) return;
+  try {
+    const response = await fetch('/api/payment-provider');
+    if (!response.ok) return;
+    const info = await response.json();
+    const ready = info.providers?.some((provider) => provider.id === 'payverse' && provider.mode === 'sandbox' && provider.currency === 'BRL');
+    if (!ready) return;
+    button.disabled = false;
+    button.dataset.i18n = 'plans.test100.ready';
+    button.textContent = I18N[language]['plans.test100.ready'];
+  } catch { /* Keep sandbox checkout unavailable without verified configuration. */ }
+}
 
 function formatBrl(value) {
   const locale = language === 'pt' ? 'pt-BR' : language === 'ko' ? 'ko-KR' : 'en-US';
@@ -620,6 +824,9 @@ function applyLanguage(next) {
   document.querySelectorAll('[data-lang]').forEach((button) => {
     button.setAttribute('aria-pressed', String(button.dataset.lang === language));
   });
+  document.querySelectorAll('.footer-links a[href^="/terms.html"], .footer-links a[href^="/privacy.html"], .footer-links a[href^="/refund.html"]').forEach((link) => {
+    link.href = `${link.getAttribute('href').split('?')[0]}?lang=${language}`;
+  });
 
 }
 
@@ -654,6 +861,14 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
 document.querySelectorAll('[data-open-application]').forEach((button) => {
   button.addEventListener('click', async () => {
     resetDialog();
+    const isSandboxTest = button.dataset.plan === 'test-100';
+    document.querySelectorAll('#application-form .payment-cta').forEach((cta) => {
+      cta.hidden = isSandboxTest;
+      cta.disabled = isSandboxTest;
+    });
+    if (isSandboxTest) showCheckoutStatus('checkout.sandboxOnly');
+    else if (checkoutStatus) checkoutStatus.hidden = true;
+    if (refundRequestLink) refundRequestLink.hidden = true;
     const payverseButton = document.querySelector('#payverse-pay-button');
     if (payverseButton) {
       payverseButton.disabled = true;
@@ -676,7 +891,7 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
       if (!response.ok) return;
       const providerInfo = await response.json();
       if (payverseButton && dialog?.open) {
-        payverseButton.disabled = !providerInfo.providers?.some((provider) => provider.id === 'payverse');
+        payverseButton.disabled = !providerInfo.providers?.some((provider) => provider.id === 'payverse' && (!isSandboxTest || provider.mode === 'sandbox'));
         if (!payverseButton.disabled) {
           payverseButton.dataset.i18n = 'form.payverse';
           payverseButton.textContent = I18N[language]['form.payverse'];
@@ -738,10 +953,6 @@ form?.addEventListener('submit', async (event) => {
     status: 'pending',
   };
 
-  const existing = JSON.parse(localStorage.getItem(CHECKOUT_STORAGE_KEY) || '[]');
-  existing.unshift(checkoutRecord);
-  localStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(existing.slice(0, 100)));
-
   try {
     const checkoutResponse = await fetch('/api/checkout', {
       method: 'POST',
@@ -753,7 +964,12 @@ form?.addEventListener('submit', async (event) => {
         product: 'H&G Korea Settlement Program',
       }),
     });
+    if (!checkoutResponse.ok) {
+      const rejected = await checkoutResponse.json().catch(() => ({}));
+      throw new Error(rejected.error || 'Checkout was not accepted.');
+    }
     if (checkoutResponse.ok) {
+      showCheckoutStatus('checkout.pending', checkoutRecord.id);
       const providerResponse = await fetch('/api/payment-provider');
       const providerInfo = await providerResponse.json();
       if (!providerInfo.enabled) {
@@ -796,9 +1012,11 @@ form?.addEventListener('submit', async (event) => {
         });
         if (!confirmationResponse.ok) throw new Error('PayVerse 거래 조회를 완료하지 못했습니다. 주문 상태는 대기 중입니다.');
         const confirmation = await confirmationResponse.json();
-        window.alert(confirmation.verified
-          ? 'PayVerse 결제가 확인되었습니다.'
-          : '결제 결과 확인 중입니다. 최종 확인 전까지 주문은 대기 상태로 유지됩니다.');
+        showCheckoutStatus(confirmation.verified ? 'checkout.paid' : 'checkout.pending', checkoutRecord.id);
+        if (confirmation.verified && refundRequestLink) {
+          refundRequestLink.href = `mailto:handgagency@gmail.com?subject=${encodeURIComponent(`Refund request ${checkoutRecord.id}`)}&body=${encodeURIComponent(`Order ID: ${checkoutRecord.id}\nAmount: BRL ${checkoutRecord.amount.toFixed(2)}\nPlease describe the reason for your request.`)}`;
+          refundRequestLink.hidden = false;
+        }
         return;
       }
       if (payment.checkoutUrl) {
@@ -820,6 +1038,7 @@ form?.addEventListener('submit', async (event) => {
     }
   } catch (error) {
     console.warn('Checkout unavailable', error);
+    if (form?.dataset.plan === 'test-100') showCheckoutStatus('checkout.cancelled', checkoutRecord.id);
     window.alert(error.message || 'Não foi possível abrir o pagamento. Tente novamente.');
     return;
   }
@@ -844,7 +1063,7 @@ form?.addEventListener('submit', async (event) => {
   const whatsapp = document.querySelector('.dialog-success a');
   const message = `H&G application / ${data.name} / ${data.email} / ${data.phone} / ${data.arrival} / ${checkoutRecord.plan} / ${checkoutRecord.paymentMethod} / ${checkoutRecord.referralCode}`;
   if (whatsapp) {
-    whatsapp.href = `https://wa.me/message/K4XK6V4YYKTPH1?text=${encodeURIComponent(message)}`;
+    whatsapp.href = `https://wa.me/821086523504?text=${encodeURIComponent(message)}`;
   }
 
   if (form) form.hidden = true;
@@ -852,3 +1071,4 @@ form?.addEventListener('submit', async (event) => {
 });
 
 applyLanguage(language);
+enableSandboxTestIfAvailable();

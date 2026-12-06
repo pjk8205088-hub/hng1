@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+.git/
+tmp/
+output/
+data/
+tests/
+*.py
+*.mjs
+*.cjs
+.env
+.codex-remote-attachments/

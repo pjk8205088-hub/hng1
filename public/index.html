@@ -10,7 +10,7 @@
   <title>H&amp;G Agency | Seu Working Holiday na Coreia</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/config.js" defer></script>
-  <script src="/app.js?v=ko-complete-20260905" defer></script>
+  <script src="/app.js?v=final-copy-20261207" defer></script>
 </head>
 <body class="notranslate" translate="no">
   <a class="skip-link" href="#main" data-i18n="nav.skip">Ir para o conteúdo</a>
@@ -44,7 +44,12 @@
     <section class="hero shell" id="hero">
       <div class="hero-copy">
         <p class="eyebrow" data-i18n="hero.kicker">H&G AGENCY / DIRECT FROM SEOUL</p>
-        <h1 data-i18n="hero.title">Seu Working Holiday na Coreia</h1>
+        <h1 data-i18n="hero.title">Working Holiday na Coreia, curadoria local para se estabelecer em Seul</h1>
+        <ul class="hero-highlights">
+          <li data-i18n="hero.highlightHousing">Curadoria de moradia</li>
+          <li data-i18n="hero.highlightJobs">Curadoria de emprego</li>
+          <li data-i18n="hero.highlightCare">Apoio para se estabelecer</li>
+        </ul>
         <div class="hero-actions">
           <a class="button button-primary" href="#pricing" data-i18n="hero.cta">Ver planos ↘</a>
         </div>
@@ -57,20 +62,19 @@
         <div class="hero-visual-card">
           <p class="mini-label" data-i18n="hero.panelLabel">ABERTO EM SEUL</p>
           <h2 data-i18n="hero.panelTitle">Plano Basic — instalação, emprego e chegada</h2>
-          <p class="panel-body" data-i18n="hero.panelBody">Uma inscrição simples para começar sua experiência na Coreia com apoio local e informações claras.</p>
+          <p class="panel-body" data-i18n="plans.basic.description">Curadoria personalizada de moradia, emprego e adaptação, sem hospedagem incluída.</p>
           <ul class="panel-list">
             <li data-i18n="hero.panelOne">Emprego com suporte</li>
             <li data-i18n="hero.panelTwo">Moradia sem depósito abusivo</li>
             <li data-i18n="hero.panelThree">Care Day: ARC + conta bancária</li>
             <li data-i18n="hero.panelFour">Chip SIM coreano</li>
+            <li data-i18n="hero.panelFive">Orientação inicial (OT)</li>
+            <li data-i18n="hero.panelSix">Kit de boas-vindas Basic</li>
           </ul>
           <div class="panel-price">
-            <span data-i18n="hero.panelPriceLabel">De:</span>
-            <del>R$ 3.980</del>
-            <strong>R$ 100</strong>
+            <strong data-i18n="plans.pricePending">Preço em R$ a confirmar</strong>
           </div>
-          <button class="button button-primary payment-cta full" type="button" data-open-application data-plan="test-100" data-plan-label="Plano Basic - R$100" data-amount="100" data-i18n="hero.panelButton">Pagar R$100 agora ↗</button>
-          <p class="panel-help" data-i18n="hero.panelHelp">Escolha PIX ou cartão no formulário de inscrição e receba as próximas instruções.</p>
+          <a class="button button-primary full" href="#contact" data-i18n="hero.panelButton">Consultar disponibilidade ↗</a>
         </div>
       </aside>
     </section>
@@ -88,30 +92,27 @@
           <div class="plan-photo photo-basic">
             <img src="/assets/plan-job-seoul.png" data-i18n-alt="plans.basic.alt" alt="Cena de rua em Seul com vibe jovem e moderna">
             <span class="plan-status available" data-i18n="plans.available">Vagas Disponíveis</span>
-            <span data-i18n="plans.basic.photo">Foto: Estilo de Vida em Seul</span>
           </div>
           <div class="plan-copy">
             <p class="promo-tag" data-i18n="plans.basic.badge">PROMOÇÃO DE LANÇAMENTO</p>
-            <p class="plan-origin" data-i18n="plans.basic.origin">FEITO NA COREIA · ATENDIMENTO EM PT-BR</p>
             <p class="plan-chip" data-i18n="plans.basic.flag">MAIS POPULAR</p>
             <h3 data-i18n="plans.basic.title">Plano Basic — instalação e emprego em Seul</h3>
+            <p data-i18n="plans.basic.description">Curadoria personalizada de moradia, emprego e adaptação, sem hospedagem incluída.</p>
             <ul>
               <li data-i18n="plans.basic.one">Suporte a emprego</li>
               <li data-i18n="plans.basic.two">Indicação de moradia</li>
               <li data-i18n="plans.basic.three">Care Day (ARC + banco)</li>
               <li data-i18n="plans.basic.four">Chip SIM coreano</li>
               <li data-i18n="plans.basic.five">Orientação inicial para o Working Holiday</li>
+              <li data-i18n="plans.basic.six">Kit de boas-vindas Basic</li>
             </ul>
             <div class="price-block">
               <p class="price-caption" data-i18n="plans.basic.newLabel">Por apenas</p>
               <div class="price-row">
-                <del>R$ 3.980,00</del>
-                <strong>R$ 2.980,00</strong>
+                <strong data-i18n="plans.pricePending">Preço em R$ a confirmar</strong>
               </div>
-              <p class="price-sub" data-i18n="plans.basic.priceSub">PIX ou cartão em até 12x</p>
             </div>
-            <p class="installment" data-i18n="plans.basic.pay">PIX ou até 12x no cartão</p>
-            <button class="button button-primary full" type="button" data-open-application data-plan="Basic" data-amount="2980" data-i18n="plans.basic.cta">Inscrever-se agora</button>
+            <a class="button button-primary full" href="#contact" data-i18n="plans.basic.cta">Consultar disponibilidade</a>
           </div>
         </article>
 
@@ -120,28 +121,25 @@
           <div class="plan-photo photo-standard">
             <img src="/assets/plan-home-seoul.png" data-i18n-alt="plans.standard.alt" alt="Sharehouse moderno em Seul com iluminação acolhedora">
             <span class="plan-status few" data-i18n="plans.few">Poucas Vagas</span>
-            <span data-i18n="plans.standard.photo">Foto: Quarto Sharehouse</span>
           </div>
           <div class="plan-copy">
             <p class="promo-tag" data-i18n="plans.standard.badge">PROMOÇÃO DE LANÇAMENTO</p>
-            <p class="plan-origin" data-i18n="plans.standard.origin">CHEGOU EM SEOUL · JÁ TEM LUGAR PARA FICAR</p>
             <p class="plan-chip" data-i18n="plans.standard.flag">RECOMENDADO</p>
             <h3 data-i18n="plans.standard.title">Plano Standard — estadia, apoio e chegada</h3>
             <ul>
               <li data-i18n="plans.standard.one">Tudo do Plano Basic</li>
-              <li data-i18n="plans.standard.two">1 mês de acomodação inclusa</li>
-              <li data-i18n="plans.standard.three">Suporte no check-in</li>
+              <li data-i18n="plans.standard.two">Hospedagem temporária básica por 2 semanas após a chegada</li>
+              <li data-i18n="plans.standard.three">Acomodação temporária por 2 semanas após a chegada</li>
+              <li data-i18n="plans.standard.four">Kit de boas-vindas Standard</li>
             </ul>
+            <p class="plan-footnote" data-i18n="plans.stayFootnote">* Não há acompanhamento presencial no check-in da acomodação.</p>
             <div class="price-block">
               <p class="price-caption" data-i18n="plans.standard.newLabel">Por apenas</p>
               <div class="price-row">
-                <del>R$ 6.480,00</del>
-                <strong>R$ 5.480,00</strong>
+                <strong data-i18n="plans.pricePending">Preço em R$ a confirmar</strong>
               </div>
-              <p class="price-sub" data-i18n="plans.standard.priceSub">PIX ou cartão em até 12x · 1 mês de estadia incluído</p>
             </div>
-            <p class="installment" data-i18n="plans.standard.pay">PIX ou até 12x no cartão</p>
-            <button class="button button-primary full" type="button" data-open-application data-plan="Standard" data-amount="5480" data-i18n="plans.standard.cta">Inscrever-se agora</button>
+            <a class="button button-primary full" href="#contact" data-i18n="plans.standard.cta">Consultar disponibilidade</a>
           </div>
         </article>
 
@@ -150,62 +148,54 @@
           <div class="plan-photo photo-allin">
             <img src="/assets/plan-class-seoul.png" data-i18n-alt="plans.allin.alt" alt="Sala de aula de coreano em ambiente moderno e acolhedor">
             <span class="plan-status available" data-i18n="plans.available">Vagas Disponíveis</span>
-            <span data-i18n="plans.allin.photo">Foto: Aulas de Coreano</span>
           </div>
           <div class="plan-copy">
             <p class="promo-tag" data-i18n="plans.allin.badge">PROMOÇÃO DE LANÇAMENTO</p>
-            <p class="plan-origin" data-i18n="plans.allin.origin">COREIA + K-POP + APRENDIZADO</p>
             <p class="plan-chip" data-i18n="plans.allin.flag">COMPLETO</p>
             <h3 data-i18n="plans.allin.title">Plano All-In — estadia + coreano + suporte</h3>
             <ul>
-              <li data-i18n="plans.allin.one">Tudo do Plano Standard</li>
-              <li data-i18n="plans.allin.two">2 semanas de curso de coreano</li>
-              <li data-i18n="plans.allin.three">Suporte de instalação ampliado</li>
+              <li data-i18n="plans.allin.one">Tudo do Plano Basic</li>
+              <li data-i18n="plans.allin.two">Acomodação por 1 mês em Seul</li>
+              <li data-i18n="plans.allin.three">Curso básico de coreano por 2 semanas</li>
+              <li data-i18n="plans.allin.four">Kit de boas-vindas para a hospedagem</li>
             </ul>
+            <p class="plan-footnote" data-i18n="plans.stayFootnote">* Não há acompanhamento presencial no check-in da acomodação.</p>
             <div class="price-block">
               <p class="price-caption" data-i18n="plans.allin.newLabel">Por apenas</p>
               <div class="price-row">
-                <del>R$ 7.480,00</del>
-                <strong>R$ 6.480,00</strong>
+                <strong data-i18n="plans.pricePending">Preço em R$ a confirmar</strong>
               </div>
-              <p class="price-sub" data-i18n="plans.allin.priceSub">PIX ou cartão em até 12x · suporte completo na Coreia</p>
             </div>
-            <p class="installment" data-i18n="plans.allin.pay">PIX ou até 12x no cartão</p>
-            <button class="button button-primary full" type="button" data-open-application data-plan="All-In" data-amount="6480" data-i18n="plans.allin.cta">Inscrever-se agora</button>
+            <a class="button button-primary full" href="#contact" data-i18n="plans.allin.cta">Consultar disponibilidade</a>
           </div>
         </article>
 
         <article class="plan-card plan-card-test">
           <p class="plan-label" data-i18n="plans.test100.label">PLANO 4 : TESTE R$100</p>
           <div class="plan-photo photo-basic">
-            <img src="/assets/plan-job-seoul.png" data-i18n-alt="plans.basic.alt" alt="Cena de rua em Seul com vibe jovem e moderna">
-            <span class="plan-status available" data-i18n="plans.available">Vagas Disponíveis</span>
-            <span data-i18n="plans.basic.photo">Foto: Estilo de Vida em Seul</span>
+            <img src="/assets/plan-job-seoul.png" data-i18n-alt="plans.test100.alt" alt="Vista de Seul para teste de pagamento">
+            <span class="plan-status available" data-i18n="plans.test100.badge">TESTE SANDBOX</span>
           </div>
           <div class="plan-copy">
-            <p class="promo-tag" data-i18n="plans.basic.badge">PROMOÇÃO DE LANÇAMENTO</p>
-            <p class="plan-origin" data-i18n="plans.basic.origin">FEITO NA COREIA · ATENDIMENTO EM PT-BR</p>
-            <p class="plan-chip" data-i18n="plans.basic.flag">MAIS POPULAR</p>
-            <h3 data-i18n="plans.basic.title">Plano Basic — instalação e emprego em Seul</h3>
+            <p class="promo-tag" data-i18n="plans.test100.badge">TESTE SANDBOX</p>
+            <p class="plan-chip" data-i18n="plans.test100.flag">PRODUTO DE TESTE</p>
+            <h3 data-i18n="plans.test100.title">Produto de teste R$100</h3>
             <ul>
-              <li data-i18n="plans.basic.one">Suporte a emprego</li>
-              <li data-i18n="plans.basic.two">Indicação de moradia</li>
-              <li data-i18n="plans.basic.three">Care Day (ARC + banco)</li>
-              <li data-i18n="plans.basic.four">Chip SIM coreano</li>
-              <li data-i18n="plans.basic.five">Orientação inicial para o Working Holiday</li>
+              <li data-i18n="plans.test100.one">Somente para validação do checkout</li>
+              <li data-i18n="plans.test100.two">Não faz parte dos planos de serviço</li>
+              <li data-i18n="plans.test100.three">Pagamento desativado até validação do sandbox</li>
             </ul>
             <div class="price-block">
-              <p class="price-caption" data-i18n="plans.basic.newLabel">Por apenas</p>
+              <p class="price-caption" data-i18n="plans.test100.newLabel">Valor de teste</p>
               <div class="price-row"><strong>R$ 100,00</strong></div>
-              <p class="price-sub" data-i18n="plans.basic.priceSub">PIX ou cartão em até 12x</p>
+              <p class="price-sub" data-i18n="plans.test100.priceSub">BRL · apenas ambiente de testes</p>
             </div>
-            <p class="installment" data-i18n="plans.basic.pay">PIX ou até 12x no cartão</p>
-            <button class="button button-primary payment-cta full" type="button" data-open-application data-plan="test-100" data-amount="100" data-i18n="plans.test100.cta">Pagar R$100 agora</button>
+            <button class="button button-primary full" id="sandbox-test-button" type="button" data-open-application data-plan="test-100" data-amount="100" disabled data-i18n="plans.test100.cta">Pagamento de teste indisponível</button>
           </div>
         </article>
       </div>
 
-      <p class="pricing-note" data-i18n="pricing.note">Os quatro planos seguem a lógica do PDF: visual simples, fotos substituíveis depois e CTA único para pagamento/contratação.</p>
+      <p class="pricing-note" data-i18n="pricing.note">A curadoria personalizada se aplica aos três planos.</p>
     </section>
 
     <section class="section shell process-section" id="process">
@@ -241,18 +231,14 @@
 
         <div class="service-detail-card" id="services">
           <p class="eyebrow" data-i18n="services.kicker">DETALHES DOS SERVIÇOS</p>
-          <h2 data-i18n="services.title">Serviços que soam como Coreia de verdade — claros, diretos e com apoio local.</h2>
-          <p data-i18n="services.copy">A versão final mantém leitura limpa para quem está na América do Sul: texto curto, blocos separados e tudo o que a pessoa precisa saber antes de clicar no botão.</p>
+          <h2 data-i18n="services.title">Curadoria local conforme seus objetivos e orçamento</h2>
+          <p data-i18n="services.copy">Planejamos pessoalmente sua moradia, suas oportunidades de emprego e sua adaptação local em Seul de acordo com seu objetivo e orçamento de Working Holiday.</p>
           <ul class="service-list">
-            <li data-i18n="services.one">Conexão de emprego com até 4 indicações</li>
-            <li data-i18n="services.two">Moradia sem depósito abusivo</li>
+            <li data-i18n="services.one">Curadoria personalizada de oportunidades de emprego</li>
+            <li data-i18n="services.two">Curadoria personalizada de moradia</li>
             <li data-i18n="services.three">Care Day presencial para ARC + conta bancária</li>
             <li data-i18n="services.four">Garantia de 100% de reembolso</li>
           </ul>
-          <div class="service-note">
-            <strong data-i18n="services.noteTitle">FAQ com acordeão</strong>
-            <span data-i18n="services.noteBody">As perguntas podem abrir e fechar embaixo, como o PDF pede.</span>
-          </div>
         </div>
       </div>
     </section>
@@ -266,11 +252,11 @@
             <p data-i18n="partner.copy">A ANSA cuida da preparação do visto, da passagem e do passo inicial antes da contratação do plano H&G, com cara de operação já instalada em Seul.</p>
           </div>
           <div class="partner-links">
-            <a class="button button-ghost button-with-icon" href="https://www.instagram.com/ansa_tour/" target="_blank" rel="noreferrer">
+            <a class="button button-ghost button-with-icon" href="https://www.instagram.com/ansa.tour" target="_blank" rel="noopener noreferrer">
               <i class="bi bi-instagram" aria-hidden="true"></i>
-              <span data-i18n="partner.instagram">Instagram ↗</span>
+              <span data-i18n="partner.instagram">@ansa.tour</span>
             </a>
-            <a class="button button-ghost button-with-icon" href="#" data-config-link="ansaWebsite">
+            <a class="button button-ghost button-with-icon" href="https://linktr.ee/ansatour" target="_blank" rel="noopener noreferrer">
               <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
               <span data-i18n="partner.website">Site oficial ↗</span>
             </a>
@@ -291,12 +277,12 @@
 
       <div class="faq-list">
         <details>
-          <summary data-i18n="faq.q1">Preciso falar coreano fluente?</summary>
-          <p data-i18n="faq.a1">Não. O atendimento funciona para quem fala inglês ou tem nível básico de coreano.</p>
+          <summary data-i18n="faq.q1">Preciso falar coreano?</summary>
+          <p data-i18n="faq.a1">Você pode realizar as etapas básicas de adaptação sem falar coreano. Para melhores oportunidades de emprego, recomendamos aprender coreano antes ou escolher um plano com aulas.</p>
         </details>
         <details>
-          <summary data-i18n="faq.q2">O que acontece se o visto for negado?</summary>
-          <p data-i18n="faq.a2">Se a recusa oficial acontecer, o reembolso de 100% da taxa H&G pode ser aplicado conforme os termos do serviço.</p>
+          <summary data-i18n="faq.q2">Se meu visto for negado, a taxa também é reembolsada?</summary>
+          <p data-i18n="faq.a2">Com o comunicado oficial de recusa do visto, antes do início dos serviços locais, o valor do programa H&G é reembolsado integralmente. Taxas de terceiros, incluindo PG e IOF, não são reembolsadas.</p>
         </details>
         <details>
           <summary data-i18n="faq.q3">Quanto dinheiro preciso levar?</summary>
@@ -304,7 +290,7 @@
         </details>
         <details>
           <summary data-i18n="faq.q4">Como funciona a moradia e o curso nos Planos 2 e 3?</summary>
-          <p data-i18n="faq.a4">Os planos Standard e All-In incluem 1 mês de acomodação completa em Seul. No All-In, o curso de coreano começa cerca de 2 semanas após a chegada.</p>
+          <p data-i18n="faq.a4">O Standard inclui 2 semanas de hospedagem temporária; o All-In inclui 1 mês de hospedagem em Seul. As aulas de coreano do All-In começam cerca de 2 semanas após a chegada.</p>
         </details>
       </div>
     </section>
@@ -318,7 +304,7 @@
         </div>
 
         <div class="contact-links">
-          <a class="button button-dark button-with-icon" href="https://wa.me/message/K4XK6V4YYKTPH1" target="_blank" rel="noreferrer">
+          <a class="button button-dark button-with-icon" href="https://wa.me/821086523504" target="_blank" rel="noreferrer">
             <i class="bi bi-whatsapp" aria-hidden="true"></i>
             <span data-i18n="contact.whatsapp">WhatsApp ↗</span>
           </a>
@@ -350,6 +336,7 @@
           </span>
         </div>
         <p class="payment-note" data-i18n="contact.paymentsNote">Escolha PIX ou cartão no formulário de inscrição. A equipe confirma os próximos passos pelo WhatsApp.</p>
+        <p class="payment-note" data-i18n="payment.iofNote">Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.</p>
       </div>
     </section>
   </main>
@@ -368,25 +355,27 @@
       </div>
 
       <div class="footer-contact">
-        <p class="footer-contact-item"><i class="bi bi-whatsapp" aria-hidden="true"></i><span data-i18n="footer.whatsapp">WhatsApp: +82-10-5561-3505</span></p>
+        <p class="footer-contact-item"><i class="bi bi-whatsapp" aria-hidden="true"></i><span data-i18n="footer.whatsapp">WhatsApp: +82-10-8652-3504</span></p>
         <p class="footer-contact-item"><i class="bi bi-instagram" aria-hidden="true"></i><span data-i18n="footer.instagram">Instagram: @hng_agency</span></p>
         <p class="footer-contact-item"><i class="bi bi-envelope-fill" aria-hidden="true"></i><span data-i18n="footer.email">E-mail: handgagency@gmail.com</span></p>
       </div>
 
       <div class="footer-links">
         <a href="/terms.html" data-i18n="footer.terms">Termos de Serviço</a>
+        <a href="/privacy.html" data-i18n="footer.privacy">Política de Privacidade</a>
         <a href="/refund.html" data-i18n="footer.refund">Política de Reembolso</a>
         <a href="#pricing" data-i18n="footer.apply">Voltar para os planos ↗</a>
       </div>
     </div>
 
     <div class="footer-legal">
-      <span>상호: 에이치앤지</span>
-      <span>성명: 김호현</span>
-      <span>사업자등록번호: 823-32-01422</span>
-      <span>사업장 주소: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)</span>
-      <span>업태: 교육서비스업 / 도매 및 소매업</span>
-      <span>종목: 기타 교육지원 서비스업 / 전자상거래 소매 중개업</span>
+      <span data-i18n="business.name">상호: 에이치앤지</span>
+      <span data-i18n="business.representative">대표자명: 김호현</span>
+      <span data-i18n="business.registration">사업자등록번호: 823-32-01422</span>
+      <span data-i18n="business.phone">대표번호: +82-10-5561-3505</span>
+      <span data-i18n="business.address">사업장 주소: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)</span>
+      <span data-i18n="business.category">업태: 교육서비스업</span>
+      <span data-i18n="business.item">종목: 기타 교육지원 서비스업</span>
       <span data-i18n="footer.copyright">© 2026 H&amp;G Agency. 서울.</span>
     </div>
   </footer>
@@ -409,6 +398,8 @@
         <strong id="checkout-amount">R$ 0,00</strong>
       </div>
     </div>
+    <p class="form-note" id="checkout-status" role="status" hidden></p>
+    <a class="form-note" id="refund-request-link" href="mailto:handgagency@gmail.com" hidden data-i18n="checkout.refundRequest">Solicitar reembolso deste pedido</a>
 
     <form id="application-form">
       <input type="hidden" name="plan">
@@ -453,15 +444,16 @@
         <button class="button button-primary payment-cta" type="submit" data-i18n="form.submit">Inscrever-se + pagar ↗</button>
         <button class="button button-ghost payment-cta" type="submit" name="provider" value="dlocal-go" data-i18n="form.dlocalGo">Pagar com dLocal Go</button>
         <button class="button button-ghost" id="payverse-pay-button" type="submit" name="provider" value="payverse" data-i18n="form.payverseUnavailable" disabled>PayVerse em preparação</button>
-        <a class="button button-ghost" href="https://wa.me/821055613505" target="_blank" rel="noreferrer" data-i18n="form.whatsapp">Falar no WhatsApp</a>
+        <a class="button button-ghost" href="https://wa.me/821086523504" target="_blank" rel="noreferrer" data-i18n="form.whatsapp">Falar no WhatsApp</a>
       </div>
       <p class="form-note" data-i18n="form.note">O QR code do PIX será exibido; pague pelo app do seu banco.</p>
+      <p class="form-note" data-i18n="payment.iofNote">Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.</p>
     </form>
 
     <div class="dialog-success" hidden>
       <strong data-i18n="form.successTitle">Sua inscrição está pronta.</strong>
       <p data-i18n="form.successBody">Fale com o responsável pelo WhatsApp para receber as instruções de pagamento rapidamente.</p>
-      <a class="button button-dark" href="https://wa.me/821055613505" target="_blank" rel="noreferrer" data-i18n="form.successCta">Abrir WhatsApp ↗</a>
+      <a class="button button-dark" href="https://wa.me/821086523504" target="_blank" rel="noreferrer" data-i18n="form.successCta">Abrir WhatsApp ↗</a>
     </div>
 
     <div class="pix-payment-result" id="pix-payment-result" hidden>

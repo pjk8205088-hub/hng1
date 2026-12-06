@@ -45,78 +45,8 @@ const currency = new Intl.NumberFormat('pt-BR', {
 });
 
 const defaultState = {
-  orders: [
-    {
-      id: 'ORD-260825-001',
-      customer: 'Mariana Silva',
-      whatsapp: '+55 11 98888-1201',
-      email: 'mariana@email.com',
-      plan: 'Pacote Turismo Coreia',
-      paymentMethod: 'pix',
-      paymentDate: '2026-08-25 09:42',
-      amount: 2980,
-      referralCode: 'ANSA',
-      status: 'paid',
-    },
-    {
-      id: 'ORD-260825-002',
-      customer: 'Lucas Pereira',
-      whatsapp: '+55 21 97777-8822',
-      email: 'lucas@email.com',
-      plan: 'Pacote Estudante Internacional',
-      paymentMethod: 'card',
-      paymentDate: '2026-08-25 10:18',
-      amount: 5480,
-      referralCode: 'SEOUL10',
-      status: 'paid',
-    },
-    {
-      id: 'ORD-260824-003',
-      customer: 'Aline Costa',
-      whatsapp: '+55 31 96666-1122',
-      email: 'aline@email.com',
-      plan: 'Pacote Turismo Coreia',
-      paymentMethod: 'card',
-      paymentDate: '2026-08-24 17:36',
-      amount: 2980,
-      referralCode: 'BRASILVIP',
-      status: 'refunded',
-    },
-    {
-      id: 'ORD-260824-004',
-      customer: 'Bruno Kim',
-      whatsapp: '+55 41 95555-7788',
-      email: 'bruno@email.com',
-      plan: 'Pacote Estudante Internacional',
-      paymentMethod: 'pix',
-      paymentDate: '2026-08-24 19:05',
-      amount: 5480,
-      referralCode: 'ANSA',
-      status: 'pending',
-    },
-  ],
-  members: [
-    {
-      id: 'MEM-260825-001',
-      name: 'Mariana Silva',
-      whatsapp: '+55 11 98888-1201',
-      email: 'mariana@email.com',
-      plan: 'Pacote Turismo Coreia',
-      referralCode: 'ANSA',
-      joinedAt: '25/08/2026 09:42',
-      status: 'active',
-    },
-    {
-      id: 'MEM-260825-002',
-      name: 'Lucas Pereira',
-      whatsapp: '+55 21 97777-8822',
-      email: 'lucas@email.com',
-      plan: 'Pacote Estudante Internacional',
-      referralCode: 'SEOUL10',
-      joinedAt: '25/08/2026 10:18',
-      status: 'active',
-    },
-  ],
+  orders: [],
+  members: [],
   referralCodes: [
     {
       code: 'ANSA',
@@ -245,8 +175,8 @@ function mergeState(input) {
   if (!input || typeof input !== 'object') {
     return merged;
   }
-  merged.orders = Array.isArray(input.orders) && input.orders.length ? input.orders : merged.orders;
-  merged.members = Array.isArray(input.members) && input.members.length ? input.members : merged.members;
+  merged.orders = Array.isArray(input.orders) ? input.orders : merged.orders;
+  merged.members = Array.isArray(input.members) ? input.members : merged.members;
   merged.referralCodes = Array.isArray(input.referralCodes) && input.referralCodes.length ? input.referralCodes : merged.referralCodes;
   merged.products = {
     ...merged.products,
@@ -311,7 +241,7 @@ function mergeCheckoutSubmissions(baseState) {
         amount: Number(submission.amount || 0),
         referralCode: submission.referralCode || '—',
         arrival: submission.arrival || '—',
-        status: submission.status || 'paid',
+        status: submission.status || 'pending',
       }));
 
     baseState.orders = [...mapped, ...(baseState.orders || [])];
@@ -996,11 +926,7 @@ async function initializeAdmin() {
     const response = await fetch('/api/admin/state', { credentials: 'same-origin' });
     if (!response.ok) throw new Error('관리자 데이터를 불러올 수 없습니다.');
     const remote = await response.json();
-    const hasRemoteData = remote.orders?.length || remote.members?.length || remote.referralCodes?.length || Object.keys(remote.products || {}).length;
-    if (hasRemoteData) {
-      Object.assign(state, mergeState(remote));
-    }
-    mergeCheckoutSubmissions(state);
+    Object.assign(state, mergeState(remote));
     remoteReady = true;
   };
 

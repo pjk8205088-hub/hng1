@@ -20,6 +20,10 @@ test('each visible label and accessibility attribute has translations in all thr
 
 test('Korean copy contains Korean, including FAQ answers and price captions', () => {
   for (const [key, value] of Object.entries(dictionaries.ko)) {
+    if (key === 'partner.instagram') {
+      assert.equal(value, '@ansa.tour');
+      continue;
+    }
     assert.match(value, /[가-힣]/u, `Untranslated Korean label: ${key}: ${value}`);
   }
 });

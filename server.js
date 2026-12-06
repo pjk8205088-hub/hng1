@@ -10,11 +10,10 @@ const dataFile = process.env.ADMIN_DATA_FILE || path.join(dataDir, 'admin-data.j
 const port = Number(process.env.PORT || 3000);
 const sessionTtlMs = 8 * 60 * 60 * 1000;
 const sessions = new Map();
-const planCatalog = new Map([
-  ['basic', { name: 'Plano Basic', amount: 2980 }],
-  ['standard', { name: 'Plano Standard', amount: 5480 }],
-  ['all-in', { name: 'Plano All-In', amount: 6480 }],
-  ['test-100', { name: 'Plano Teste R$100', amount: 100 }],
+const planNames = new Map([
+  ['basic', 'Plano Basic'],
+  ['standard', 'Plano Standard'],
+  ['all-in', 'Plano All-In'],
 ]);
 
 const mimeTypes = new Map([
@@ -127,7 +126,16 @@ function cleanText(value, maxLength = 240) {
 
 function resolvePlan(value) {
   const key = cleanText(value, 80).toLowerCase();
-  return planCatalog.get(key) || null;
+  if (key === 'test-100') {
+    return process.env.PAYVERSE_MODE !== 'live' && process.env.RAILWAY_ENVIRONMENT_NAME !== 'production'
+      ? { name: 'Plano Teste R$100', amount: 100, testOnly: true }
+      : null;
+  }
+  const name = planNames.get(key);
+  if (!name || process.env.HNG_PRICES_APPROVED !== 'true') return null;
+  const variable = { basic: 'HNG_BASIC_PRICE_BRL', standard: 'HNG_STANDARD_PRICE_BRL', 'all-in': 'HNG_ALLIN_PRICE_BRL' }[key];
+  const amount = Number(process.env[variable]);
+  return Number.isFinite(amount) && amount > 0 ? { name, amount, testOnly: false } : null;
 }
 
 function parseCookies(req) {
@@ -248,7 +256,7 @@ async function payverseReconcileOrder(orderIndex) {
   const result = await payverseRequest(`/payment/search/orderId/${encodeURIComponent(order.id)}?date=${date}`);
   if (result.resultStatus !== 'SUCCESS') return { verified: false, status: result.resultStatus || 'UNKNOWN' };
   if (result.orderId !== order.id
-    || result.requestCurrency !== (process.env.PAYVERSE_CURRENCY || 'BRL')
+    || result.requestCurrency !== 'BRL'
     || Number(result.requestAmount) !== Number(order.amount)
     || result.transactionType !== '0040'
     || result.transactionStatus !== 'SUCCESS'
@@ -347,7 +355,8 @@ async function handleApi(req, res, pathname) {
     const body = await readJson(req, 64 * 1024);
     const now = new Date();
     const selectedPlan = resolvePlan(body.plan);
-    if (!selectedPlan) return sendJson(res, 400, { error: 'Invalid plan.' });
+    if (!selectedPlan) return sendJson(res, 400, { error: 'Plan price is not approved or this test product is unavailable.' });
+    if (selectedPlan.testOnly && !payverseEnabled()) return sendJson(res, 503, { error: 'PayVerse sandbox is not available.' });
     const order = {
       id: cleanText(body.id, 80) || `CHK-${Date.now()}`,
       customer: cleanText(body.customer || body.name, 120) || 'Cliente sem nome',
@@ -361,10 +370,10 @@ async function handleApi(req, res, pathname) {
       referralCode: cleanText(body.referralCode, 80) || '—',
       status: 'pending',
     };
-    if (data.orders.some((item) => item.id === order.id && item.provider === 'payverse')) {
-      return sendJson(res, 409, { error: 'PayVerse order already exists.' });
+    if (data.orders.some((item) => item.id === order.id)) {
+      return sendJson(res, 409, { error: 'Order ID already exists.' });
     }
-    data.orders = [order, ...data.orders.filter((item) => item.id !== order.id)].slice(0, 500);
+    data.orders = [order, ...data.orders].slice(0, 500);
     const memberEmail = order.email.toLowerCase();
     const memberIndex = data.members.findIndex((member) => member.email?.toLowerCase() === memberEmail && memberEmail);
     const member = {
@@ -386,7 +395,7 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/payment-provider' && req.method === 'GET') {
     const providers = [
-      ...(payverseEnabled() ? [{ id: 'payverse', label: 'PayVerse', methods: ['card', 'wallet'] }] : []),
+      ...(payverseEnabled() ? [{ id: 'payverse', label: 'PayVerse', mode: process.env.PAYVERSE_MODE || 'sandbox', currency: 'BRL', methods: ['card', 'wallet'] }] : []),
       ...(ebanxEnabled() ? [{ id: 'ebanx', label: 'EBANX', methods: ['pix'] }] : []),
       ...(dLocalGoEnabled() ? [{ id: 'dlocal-go', label: 'dLocal Go', methods: ['pix', 'card'] }] : []),
     ];
@@ -399,6 +408,7 @@ async function handleApi(req, res, pathname) {
     const body = await readJson(req, 64 * 1024);
     const selectedPlan = resolvePlan(body.plan);
     if (!selectedPlan) return sendJson(res, 400, { error: 'Invalid plan.' });
+    if (selectedPlan.testOnly && process.env.PAYVERSE_MODE === 'live') return sendJson(res, 403, { error: 'Test product is sandbox only.' });
     const orderId = cleanText(body.orderId, 100) || `CHK-${Date.now()}`;
     const reqDate = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
     const amount = Number(selectedPlan.amount);
@@ -407,7 +417,7 @@ async function handleApi(req, res, pathname) {
     if (!order || order.status !== 'pending' || Number(order.amount) !== amount || (order.provider && order.provider !== 'payverse')) {
       return sendJson(res, 409, { error: 'Order is not eligible for PayVerse checkout.' });
     }
-    const currency = process.env.PAYVERSE_CURRENCY || 'BRL';
+    const currency = 'BRL';
     data.orders[orderIndex] = { ...order, provider: 'payverse', payverseReqDate: reqDate, payverseAmount: amount, payverseCurrency: currency };
     saveData();
     return sendJson(res, 200, {
@@ -476,6 +486,7 @@ async function handleApi(req, res, pathname) {
     const body = await readJson(req, 64 * 1024);
     const selectedPlan = resolvePlan(body.plan);
     if (!selectedPlan) return sendJson(res, 400, { error: 'Invalid plan.' });
+    if (selectedPlan.testOnly) return sendJson(res, 403, { error: 'Test product is PayVerse sandbox only.' });
     const orderId = cleanText(body.orderId, 80) || `CHK-${Date.now()}`;
     const payment = await ebanxRequest('/ws/direct', {
       integration_key: process.env.EBANX_INTEGRATION_KEY,
@@ -526,6 +537,7 @@ async function handleApi(req, res, pathname) {
     const body = await readJson(req, 64 * 1024);
     const selectedPlan = resolvePlan(body.plan);
     if (!selectedPlan) return sendJson(res, 400, { error: 'Invalid plan.' });
+    if (selectedPlan.testOnly) return sendJson(res, 403, { error: 'Test product is PayVerse sandbox only.' });
     const orderId = cleanText(body.orderId, 80) || `CHK-${Date.now()}`;
     const payment = await dLocalGoRequest('/v1/payments', {
       country: 'BR',
@@ -593,7 +605,7 @@ async function handleApi(req, res, pathname) {
         body: JSON.stringify({
           reqDate,
           tid: order.providerPaymentId,
-          currency: process.env.PAYVERSE_CURRENCY || 'BRL',
+          currency: 'BRL',
           amount,
           cancelWorker: 'H&G admin',
           cancelReason: cleanText(body.reason, 255) || 'Customer refund',

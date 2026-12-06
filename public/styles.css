@@ -197,6 +197,50 @@ summary:focus-visible {
   gap: 10px;
   margin-top: 28px;
 }
+.hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-highlights li {
+  padding: 9px 12px;
+  border: 1px solid currentColor;
+  font-size: 13px;
+  font-weight: 700;
+}
+.plan-footnote {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+[hidden] { display: none !important; }
+.legal-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+  line-height: 1.75;
+}
+.legal-page .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.legal-page .wordmark-mark { font-size: 30px; font-weight: 900; }
+.legal-page .wordmark strong, .legal-page .wordmark small { display: block; }
+.legal-page .wordmark small { font-size: 10px; }
+.legal-language, .legal-related { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 32px; }
+.legal-language button { padding: 8px 12px; border: 1px solid var(--ink); background: transparent; cursor: pointer; }
+.legal-language button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.legal-page h1 { margin: 12px 0 32px; font-size: clamp(30px, 5vw, 48px); }
+.legal-page h2 { margin: 34px 0 8px; font-size: 20px; }
+.legal-page p { margin: 0 0 16px; }
+.legal-related a { color: var(--ink); }
 
 .button {
   display: inline-flex;
@@ -919,9 +963,9 @@ summary:focus-visible {
   flex-wrap: wrap;
   gap: 10px 16px;
   padding-top: 18px;
-  color: rgba(255, 255, 255, 0.44);
-  font: 9px var(--mono);
-  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.84);
+  font: 11px var(--mono);
+  line-height: 1.7;
 }
 
 .application-dialog {
