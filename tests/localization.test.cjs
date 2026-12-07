@@ -33,3 +33,16 @@ test('all dictionaries have the same keys so repeated language switches cannot r
   assert.deepEqual(Object.keys(dictionaries.ko).sort(), expected);
   assert.deepEqual(Object.keys(dictionaries.en).sort(), expected);
 });
+
+test('footer business details keep the same official identifiers in every language', () => {
+  for (const language of ['ko', 'en', 'pt']) {
+    const copy = dictionaries[language];
+    assert.match(copy['business.name'], /에이치앤지/u);
+    assert.match(copy['business.representative'], /김호현/u);
+    assert.match(copy['business.registration'], /823-32-01422/u);
+    assert.match(copy['business.phone'], /\+82-10-5561-3505/u);
+    assert.match(copy['business.address'], /경기도 화성시 병점구 효행로 1338-44/u);
+  }
+  assert.match(dictionaries.en['business.address'], /South Korea/u);
+  assert.match(dictionaries.pt['business.address'], /Coreia do Sul/u);
+});

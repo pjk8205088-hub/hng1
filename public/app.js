@@ -628,11 +628,11 @@ Object.assign(I18N.ko, {
   'footer.whatsapp': '왓츠앱: +82-10-8652-3504'
 });
 Object.assign(I18N.en, {
-  'business.name': 'Business name: 에이치앤지',
-  'business.representative': 'Representative: 김호현',
+  'business.name': 'Business name: H&G (에이치앤지)',
+  'business.representative': 'Representative: Kim Ho-hyeon (김호현)',
   'business.registration': 'Business registration No.: 823-32-01422',
   'business.phone': 'Business phone: +82-10-5561-3505',
-  'business.address': 'Registered address: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)',
+  'business.address': 'Registered address: Unit 1002, Building 111, 1338-44 Hyohang-ro, Byeongjeom-gu, Hwaseong-si, Gyeonggi-do, South Korea (경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬))',
   'business.category': 'Business category: Educational services',
   'business.item': 'Business item: Other educational support services',
   'plans.test100.badge': 'SANDBOX TEST',
@@ -669,11 +669,11 @@ Object.assign(I18N.en, {
   'payment.iofNote': 'International card payments may incur Brazilian IOF (3.5%) and separate card issuer exchange fees.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504'
 });
 Object.assign(I18N.pt, {
-  'business.name': 'Razão social: 에이치앤지',
-  'business.representative': 'Representante: 김호현',
+  'business.name': 'Nome empresarial: H&G (에이치앤지)',
+  'business.representative': 'Representante legal: Kim Ho-hyeon (김호현)',
   'business.registration': 'Registro empresarial: 823-32-01422',
   'business.phone': 'Telefone da empresa: +82-10-5561-3505',
-  'business.address': 'Endereço registrado: 경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬)',
+  'business.address': 'Endereço registrado: unidade 1002, edifício 111, 1338-44 Hyohang-ro, Byeongjeom-gu, Hwaseong-si, Gyeonggi-do, Coreia do Sul (경기도 화성시 병점구 효행로 1338-44, 111동 1002호(반월동, 신동탄 롯데캐슬))',
   'business.category': 'Ramo: Serviços educacionais',
   'business.item': 'Atividade: Outros serviços de apoio educacional',
   'plans.test100.badge': 'TESTE SANDBOX',
