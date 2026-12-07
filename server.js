@@ -127,7 +127,7 @@ function cleanText(value, maxLength = 240) {
 function resolvePlan(value) {
   const key = cleanText(value, 80).toLowerCase();
   if (key === 'test-100') {
-    return process.env.PAYVERSE_MODE !== 'live' && process.env.RAILWAY_ENVIRONMENT_NAME !== 'production'
+    return process.env.RAILWAY_ENVIRONMENT_NAME !== 'production'
       ? { name: 'Plano Teste R$100', amount: 100, testOnly: true }
       : null;
   }
@@ -207,6 +207,44 @@ function payverseEnabled() {
       || (mode === 'live'
         && process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
         && process.env.PAYVERSE_LIVE_ENABLED === 'true'));
+}
+
+function paypalEnabled() {
+  const mode = process.env.PAYPAL_MODE || 'sandbox';
+  if (process.env.PAYPAL_ENABLED !== 'true' || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) return false;
+  if (mode === 'sandbox') return process.env.RAILWAY_ENVIRONMENT_NAME !== 'production';
+  return mode === 'live'
+    && process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
+    && process.env.PAYPAL_LIVE_ENABLED === 'true'
+    && process.env.PAYPAL_SANDBOX_VERIFIED === 'true'
+    && process.env.PAYPAL_BRL_APPROVED === 'true'
+    && process.env.HNG_PRICES_APPROVED === 'true';
+}
+
+function paypalApiBase() {
+  return process.env.PAYPAL_MODE === 'live' ? 'https://api-m.paypal.com' : 'https://api-m.sandbox.paypal.com';
+}
+
+async function paypalRequest(endpoint, payload, requestId) {
+  const auth = Buffer.from(`${process.env.PAYPAL_CLIENT_ID}:${process.env.PAYPAL_CLIENT_SECRET}`).toString('base64');
+  const tokenResponse = await fetch(`${paypalApiBase()}/v1/oauth2/token`, {
+    method: 'POST', headers: { Authorization: `Basic ${auth}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'grant_type=client_credentials', signal: AbortSignal.timeout(10000),
+  });
+  const token = await tokenResponse.json().catch(() => ({}));
+  if (!tokenResponse.ok || !token.access_token) throw new Error('PayPal authentication unavailable.');
+  const response = await fetch(`${paypalApiBase()}${endpoint}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token.access_token}`, 'Content-Type': 'application/json',
+      'PayPal-Request-Id': requestId, Prefer: 'return=representation',
+    },
+    ...(payload ? { body: JSON.stringify(payload) } : {}),
+    signal: AbortSignal.timeout(15000),
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(`PayPal request failed (${response.status}).`);
+  return result;
 }
 
 function payverseSdkUrl() {
@@ -356,7 +394,7 @@ async function handleApi(req, res, pathname) {
     const now = new Date();
     const selectedPlan = resolvePlan(body.plan);
     if (!selectedPlan) return sendJson(res, 400, { error: 'Plan price is not approved or this test product is unavailable.' });
-    if (selectedPlan.testOnly && !payverseEnabled()) return sendJson(res, 503, { error: 'PayVerse sandbox is not available.' });
+    if (selectedPlan.testOnly && !payverseEnabled() && !paypalEnabled()) return sendJson(res, 503, { error: 'Sandbox payment is not available.' });
     const order = {
       id: cleanText(body.id, 80) || `CHK-${Date.now()}`,
       customer: cleanText(body.customer || body.name, 120) || 'Cliente sem nome',
@@ -395,12 +433,86 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/payment-provider' && req.method === 'GET') {
     const providers = [
+      ...(paypalEnabled() ? [{ id: 'paypal', label: 'PayPal', mode: process.env.PAYPAL_MODE || 'sandbox', currency: 'BRL', methods: ['wallet'] }] : []),
       ...(payverseEnabled() ? [{ id: 'payverse', label: 'PayVerse', mode: process.env.PAYVERSE_MODE || 'sandbox', currency: 'BRL', methods: ['card', 'wallet'] }] : []),
       ...(ebanxEnabled() ? [{ id: 'ebanx', label: 'EBANX', methods: ['pix'] }] : []),
       ...(dLocalGoEnabled() ? [{ id: 'dlocal-go', label: 'dLocal Go', methods: ['pix', 'card'] }] : []),
     ];
     const provider = providers[0]?.id || 'unavailable';
-    return sendJson(res, 200, { provider, providers, enabled: providers.length > 0 });
+    const plans = {};
+    for (const key of planNames.keys()) {
+      const plan = resolvePlan(key);
+      if (plan) plans[key] = { amount: plan.amount, currency: 'BRL' };
+    }
+    return sendJson(res, 200, { provider, providers, enabled: providers.length > 0, plans });
+  }
+
+  if (pathname === '/api/payments/paypal' && req.method === 'POST') {
+    if (!paypalEnabled()) return sendJson(res, 503, { error: 'PayPal is not enabled.' });
+    const body = await readJson(req, 64 * 1024);
+    const selectedPlan = resolvePlan(body.plan);
+    if (!selectedPlan) return sendJson(res, 400, { error: 'Invalid plan or unapproved price.' });
+    if (selectedPlan.testOnly && process.env.PAYPAL_MODE === 'live') return sendJson(res, 403, { error: 'Test product is sandbox only.' });
+    const orderId = cleanText(body.orderId, 80);
+    const order = data.orders.find((item) => item.id === orderId);
+    if (!order || order.status !== 'pending' || order.plan !== selectedPlan.name || Number(order.amount) !== selectedPlan.amount || (order.provider && order.provider !== 'paypal')) {
+      return sendJson(res, 409, { error: 'Order is not eligible for PayPal checkout.' });
+    }
+    if (order.paypalOrderId) return sendJson(res, 409, { error: 'PayPal order already created.' });
+    const siteOrigin = process.env.PAYPAL_SITE_ORIGIN || 'https://hng1.com';
+    if (!/^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(siteOrigin)) return sendJson(res, 503, { error: 'PayPal return origin is invalid.' });
+    const created = await paypalRequest('/v2/checkout/orders', {
+      intent: 'CAPTURE',
+      purchase_units: [{ reference_id: orderId, custom_id: orderId, description: selectedPlan.name,
+        amount: { currency_code: 'BRL', value: selectedPlan.amount.toFixed(2) } }],
+      payment_source: { paypal: { experience_context: { user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
+        return_url: `${siteOrigin}/api/payments/paypal/return`, cancel_url: `${siteOrigin}/?payment=paypal-cancelled` } } },
+    }, `create-${orderId}`);
+    const checkoutUrl = created.links?.find((link) => ['payer-action', 'approve'].includes(link.rel))?.href;
+    const validCheckoutUrl = /^https:\/\/(www\.)?paypal\.com\//i.test(checkoutUrl || '')
+      || /^https:\/\/www\.sandbox\.paypal\.com\//i.test(checkoutUrl || '');
+    if (!created.id || !validCheckoutUrl) return sendJson(res, 502, { error: 'PayPal did not return a valid approval URL.' });
+    order.provider = 'paypal';
+    order.paypalOrderId = created.id;
+    order.paypalCurrency = 'BRL';
+    saveData();
+    return sendJson(res, 201, { ok: true, provider: 'paypal', checkoutUrl });
+  }
+
+  if (pathname === '/api/payments/paypal/return' && req.method === 'GET') {
+    const siteOrigin = process.env.PAYPAL_SITE_ORIGIN || 'https://hng1.com';
+    const token = new URL(req.url, siteOrigin).searchParams.get('token');
+    const order = data.orders.find((item) => item.provider === 'paypal' && item.paypalOrderId === token);
+    if (!paypalEnabled() || !order || order.status !== 'pending') return sendJson(res, 409, { error: 'PayPal order is not eligible for capture.' });
+    let capture;
+    try {
+      capture = await paypalRequest(`/v2/checkout/orders/${encodeURIComponent(token)}/capture`, null, `capture-${order.id}`);
+    } catch {
+      res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-pending` });
+      res.end();
+      return;
+    }
+    const unit = capture.purchase_units?.[0];
+    const payment = unit?.payments?.captures?.[0];
+    if (capture.id !== token || capture.status !== 'COMPLETED' || unit?.reference_id !== order.id ||
+      unit?.custom_id !== order.id || payment?.status !== 'COMPLETED' ||
+      payment?.amount?.currency_code !== 'BRL' || Number(payment?.amount?.value) !== Number(order.amount)) {
+      return sendJson(res, 502, { error: 'PayPal capture could not be matched to the local order.' });
+    }
+    order.providerPaymentId = payment.id;
+    order.status = 'paid';
+    order.paidAt = new Date().toISOString();
+    saveData();
+    res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-success&orderId=${encodeURIComponent(order.id)}` });
+    res.end();
+    return;
+  }
+
+  if (pathname === '/api/payments/paypal/status' && req.method === 'GET') {
+    const orderId = new URL(req.url, 'https://hng1.com').searchParams.get('orderId');
+    const order = data.orders.find((item) => item.provider === 'paypal' && item.id === orderId);
+    if (!order) return sendJson(res, 404, { error: 'PayPal order not found.' });
+    return sendJson(res, 200, { paid: order.status === 'paid' });
   }
 
   if (pathname === '/api/payments/payverse' && req.method === 'POST') {

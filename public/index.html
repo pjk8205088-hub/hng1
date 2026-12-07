@@ -113,6 +113,7 @@
               </div>
             </div>
             <a class="button button-primary full" href="#contact" data-i18n="plans.basic.cta">Consultar disponibilidade</a>
+            <button class="button button-ghost full paypal-plan-button" type="button" data-open-application data-plan="basic" data-i18n="form.paypal" hidden disabled>Pagar com PayPal</button>
           </div>
         </article>
 
@@ -140,6 +141,7 @@
               </div>
             </div>
             <a class="button button-primary full" href="#contact" data-i18n="plans.standard.cta">Consultar disponibilidade</a>
+            <button class="button button-ghost full paypal-plan-button" type="button" data-open-application data-plan="standard" data-i18n="form.paypal" hidden disabled>Pagar com PayPal</button>
           </div>
         </article>
 
@@ -167,6 +169,7 @@
               </div>
             </div>
             <a class="button button-primary full" href="#contact" data-i18n="plans.allin.cta">Consultar disponibilidade</a>
+            <button class="button button-ghost full paypal-plan-button" type="button" data-open-application data-plan="all-in" data-i18n="form.paypal" hidden disabled>Pagar com PayPal</button>
           </div>
         </article>
 
@@ -340,6 +343,7 @@
         <p class="payment-note" data-i18n="payment.iofNote">Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.</p>
       </div>
     </section>
+    <p class="form-note shell" id="paypal-result" role="status" hidden></p>
   </main>
 
   <footer class="site-footer">
@@ -445,6 +449,7 @@
         <button class="button button-primary payment-cta" type="submit" data-i18n="form.submit">Inscrever-se + pagar ↗</button>
         
         <button class="button button-ghost" id="payverse-pay-button" type="submit" name="provider" value="payverse" data-i18n="form.payverseUnavailable" disabled>PayVerse em preparação</button>
+        <button class="button button-ghost" id="paypal-pay-button" type="submit" name="provider" value="paypal" data-i18n="payment.paypalPending" disabled>PayPal em preparação</button>
         <button class="button button-ghost payment-cta" id="paypal-checkout-button" type="button" disabled data-i18n="payment.paypalPending">PayPal em preparação</button>
         <a class="button button-ghost" href="https://wa.me/821086523504" target="_blank" rel="noreferrer" data-i18n="form.whatsapp">Falar no WhatsApp</a>
       </div>

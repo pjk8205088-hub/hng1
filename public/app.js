@@ -626,7 +626,11 @@ Object.assign(I18N.ko, {
   'faq.a4': '스탠다드는 입국 직후 2주 임시 숙소, 올인은 서울 1개월 숙소가 포함됩니다. 올인의 한국어 수업은 입국 약 2주 후 시작됩니다.',
   'payment.iofNote': '해외 카드 결제 시 브라질 IOF(3.5%) 및 카드사 환전 수수료가 별도 부과될 수 있습니다.',
   'footer.whatsapp': '왓츠앱: +82-10-8652-3504',
-  'payment.paypalPending': 'PayPal 결제 준비 중'
+  'payment.paypalPending': 'PayPal 결제 준비 중',
+  'form.paypal': 'PayPal로 결제 ↗',
+  'payment.paypalReady': 'PayPal 결제 가능',
+  'checkout.paypalSuccess': 'PayPal 결제가 확인되었습니다. 주문번호: {id}',
+  'checkout.paypalPending': 'PayPal 결제 확인이 대기 중입니다.'
 });
 Object.assign(I18N.en, {
   'business.name': 'Business name: H&G (에이치앤지)',
@@ -668,7 +672,11 @@ Object.assign(I18N.en, {
   'faq.q2': 'Are the fees refunded if my visa is denied?', 'faq.a2': 'If you submit an official visa-denial notice before local services begin, the H&G program fee is refunded in full. Third-party payment charges, including PG processing fees and Brazilian IOF tax, are excluded.',
   'faq.a3': 'We recommend around R$ 3,000–5,000 for the first 1–2 months, or around R$ 10,000 for a more comfortable start.', 'faq.a4': 'Standard includes 2 weeks of temporary accommodation after arrival; All-In includes 1 month of accommodation in Seoul. All-In Korean classes begin about 2 weeks after arrival.',
   'payment.iofNote': 'International card payments may incur Brazilian IOF (3.5%) and separate card issuer exchange fees.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504',
-  'payment.paypalPending': 'PayPal coming soon'
+  'payment.paypalPending': 'PayPal coming soon',
+  'form.paypal': 'Pay with PayPal ↗',
+  'payment.paypalReady': 'Pay with PayPal',
+  'checkout.paypalSuccess': 'PayPal payment confirmed. Order: {id}',
+  'checkout.paypalPending': 'PayPal payment confirmation is pending.'
 });
 Object.assign(I18N.pt, {
   'business.name': 'Nome empresarial: H&G (에이치앤지)',
@@ -710,7 +718,11 @@ Object.assign(I18N.pt, {
   'faq.q2': 'Se meu visto for negado, a taxa também é reembolsada?', 'faq.a2': 'Com o comunicado oficial de recusa do visto, antes do início dos serviços locais, o valor do programa H&G é reembolsado integralmente. Taxas de terceiros, incluindo a taxa de processamento do PG e o IOF brasileiro, não são reembolsadas.',
   'faq.a3': 'Recomendamos cerca de R$ 3.000–5.000 para os primeiros 1–2 meses, ou cerca de R$ 10.000 para começar com mais tranquilidade.', 'faq.a4': 'O Standard inclui 2 semanas de hospedagem temporária logo após a chegada; o All-In inclui 1 mês de hospedagem em Seul. As aulas de coreano do All-In começam cerca de 2 semanas após a chegada.',
   'payment.iofNote': 'Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504',
-  'payment.paypalPending': 'PayPal em preparação'
+  'payment.paypalPending': 'PayPal em preparação',
+  'form.paypal': 'Pagar com PayPal ↗',
+  'payment.paypalReady': 'Pagar com PayPal',
+  'checkout.paypalSuccess': 'Pagamento PayPal confirmado. Pedido: {id}',
+  'checkout.paypalPending': 'A confirmação do pagamento PayPal está pendente.'
 });
 Object.assign(I18N.ko, {
   'pricing.title': '목적과 예산에 맞는 서울 정착 플랜',
@@ -774,7 +786,7 @@ async function enableSandboxTestIfAvailable() {
     const response = await fetch('/api/payment-provider');
     if (!response.ok) return;
     const info = await response.json();
-    const ready = info.providers?.some((provider) => provider.id === 'payverse' && provider.mode === 'sandbox' && provider.currency === 'BRL');
+    const ready = info.providers?.some((provider) => ['payverse', 'paypal'].includes(provider.id) && provider.mode === 'sandbox' && provider.currency === 'BRL');
     if (!ready) return;
     button.disabled = false;
     button.dataset.i18n = 'plans.test100.ready';
@@ -789,6 +801,34 @@ function formatBrl(value) {
     currency: 'BRL',
     minimumFractionDigits: 2,
   }).format(Number(value || 0));
+}
+
+async function updatePayPalAvailability() {
+  try {
+    const response = await fetch('/api/payment-provider');
+    if (!response.ok) return;
+    const info = await response.json();
+    const paypalReady = info.providers?.some((provider) => provider.id === 'paypal' && provider.currency === 'BRL');
+    const badge = document.querySelector('.payment-badge--paypal');
+    if (badge && paypalReady) {
+      badge.disabled = false;
+      badge.dataset.i18n = 'payment.paypalReady';
+      badge.textContent = I18N[language]['payment.paypalReady'];
+    }
+    for (const button of document.querySelectorAll('.paypal-plan-button')) {
+      const price = info.plans?.[button.dataset.plan];
+      if (!paypalReady || !price || price.currency !== 'BRL') continue;
+      button.dataset.amount = String(price.amount);
+      button.hidden = false;
+      button.disabled = false;
+      const label = button.closest('.plan-card')?.querySelector('[data-i18n="plans.pricePending"]');
+      if (label) {
+        label.removeAttribute('data-i18n');
+        label.dataset.priceBrl = String(price.amount);
+        label.textContent = formatBrl(price.amount);
+      }
+    }
+  } catch { /* PayPal remains unavailable until server configuration is verified. */ }
 }
 
 function applyLanguage(next) {
@@ -815,6 +855,11 @@ function applyLanguage(next) {
       element.textContent = value;
     }
   });
+  document.querySelectorAll('[data-price-brl]').forEach((element) => { element.textContent = formatBrl(element.dataset.priceBrl); });
+  const paypalResult = document.querySelector('#paypal-result');
+  if (paypalResult && !paypalResult.hidden) {
+    paypalResult.textContent = (copy[paypalResult.dataset.messageKey] || '').replace('{id}', paypalResult.dataset.orderId || '');
+  }
 
   for (const [attribute, datasetKey] of [['alt', 'i18nAlt'], ['aria-label', 'i18nAria'], ['placeholder', 'i18nPlaceholder']]) {
     const selector = attribute === 'aria-label' ? '[data-i18n-aria]' : `[data-i18n-${attribute}]`;
@@ -873,6 +918,12 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
     else if (checkoutStatus) checkoutStatus.hidden = true;
     if (refundRequestLink) refundRequestLink.hidden = true;
     const payverseButton = document.querySelector('#payverse-pay-button');
+    const paypalButton = document.querySelector('#paypal-pay-button');
+    if (paypalButton) {
+      paypalButton.disabled = true;
+      paypalButton.dataset.i18n = 'payment.paypalPending';
+      paypalButton.textContent = I18N[language]['payment.paypalPending'];
+    }
     if (payverseButton) {
       payverseButton.disabled = true;
       payverseButton.dataset.i18n = 'form.payverseUnavailable';
@@ -900,6 +951,13 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
           payverseButton.textContent = I18N[language]['form.payverse'];
         }
       }
+      if (paypalButton && dialog?.open) {
+        paypalButton.disabled = !providerInfo.providers?.some((provider) => provider.id === 'paypal' && (!isSandboxTest || provider.mode === 'sandbox'));
+        if (!paypalButton.disabled) {
+          paypalButton.dataset.i18n = 'form.paypal';
+          paypalButton.textContent = I18N[language]['form.paypal'];
+        }
+      }
     } catch {
       // Keep the PayVerse button disabled when availability cannot be checked.
     }
@@ -909,6 +967,13 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
 document.querySelector('#payverse-pay-button')?.addEventListener('click', () => {
   const method = form?.querySelector('select[name="paymentMethod"]');
   if (method) method.value = 'card';
+});
+document.querySelector('#paypal-pay-button')?.addEventListener('click', () => {
+  const method = form?.querySelector('select[name="paymentMethod"]');
+  if (method) method.value = 'card';
+});
+document.querySelector('.payment-badge--paypal')?.addEventListener('click', () => {
+  document.querySelector('#pricing')?.scrollIntoView({ behavior: 'smooth' });
 });
 
 document.querySelector('[data-close-dialog]')?.addEventListener('click', () => dialog?.close());
@@ -926,7 +991,7 @@ document.querySelector('[data-config-link="ansaWebsite"]')?.addEventListener('cl
 });
 
 form?.addEventListener('submit', async (event) => {
-  const requestedProvider = ['dlocal-go', 'payverse'].includes(event.submitter?.value) ? event.submitter.value : '';
+  const requestedProvider = ['dlocal-go', 'payverse', 'paypal'].includes(event.submitter?.value) ? event.submitter.value : '';
   if (requestedProvider) {
     event.preventDefault();
     try {
@@ -981,6 +1046,8 @@ form?.addEventListener('submit', async (event) => {
       const provider = requestedProvider || providerInfo.provider;
       const providerPath = provider === 'payverse'
         ? '/api/payments/payverse'
+        : provider === 'paypal'
+        ? '/api/payments/paypal'
         : provider === 'ebanx'
         ? '/api/payments/ebanx/pix'
         : '/api/payments/dlocal-go';
@@ -1075,3 +1142,27 @@ form?.addEventListener('submit', async (event) => {
 
 applyLanguage(language);
 enableSandboxTestIfAvailable();
+updatePayPalAvailability();
+async function showPayPalReturn() {
+  const params = new URLSearchParams(location.search);
+  const paymentResult = params.get('payment');
+  if (!['paypal-success', 'paypal-pending'].includes(paymentResult)) return;
+  const orderId = params.get('orderId') || '';
+  if (paymentResult === 'paypal-success') {
+    if (!orderId) return;
+    try {
+      const response = await fetch(`/api/payments/paypal/status?orderId=${encodeURIComponent(orderId)}`);
+      const status = await response.json();
+      if (!response.ok || !status.paid) return;
+    } catch { return; }
+  }
+  const result = document.querySelector('#paypal-result');
+  if (result) {
+    result.dataset.messageKey = paymentResult === 'paypal-success' ? 'checkout.paypalSuccess' : 'checkout.paypalPending';
+    result.dataset.orderId = orderId;
+    result.textContent = I18N[language][result.dataset.messageKey].replace('{id}', result.dataset.orderId);
+    result.hidden = false;
+    result.scrollIntoView({ block: 'center' });
+  }
+}
+showPayPalReturn();
