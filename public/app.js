@@ -625,7 +625,8 @@ Object.assign(I18N.ko, {
   'faq.a3': '초기 1~2개월 생활비는 약 R$ 3,000~5,000을 추천합니다. 여유 있게 시작하려면 약 R$ 10,000을 추천합니다.',
   'faq.a4': '스탠다드는 입국 직후 2주 임시 숙소, 올인은 서울 1개월 숙소가 포함됩니다. 올인의 한국어 수업은 입국 약 2주 후 시작됩니다.',
   'payment.iofNote': '해외 카드 결제 시 브라질 IOF(3.5%) 및 카드사 환전 수수료가 별도 부과될 수 있습니다.',
-  'footer.whatsapp': '왓츠앱: +82-10-8652-3504'
+  'footer.whatsapp': '왓츠앱: +82-10-8652-3504',
+  'payment.paypalPending': 'PayPal 결제 준비 중'
 });
 Object.assign(I18N.en, {
   'business.name': 'Business name: H&G (에이치앤지)',
@@ -666,7 +667,8 @@ Object.assign(I18N.en, {
   'faq.q1': 'Do I need to speak Korean?', 'faq.a1': 'You can complete the basic settlement steps without speaking Korean. For wider and better job opportunities and a successful Working Holiday, we recommend learning Korean in advance or choosing a plan with Korean classes.',
   'faq.q2': 'Are the fees refunded if my visa is denied?', 'faq.a2': 'If you submit an official visa-denial notice before local services begin, the H&G program fee is refunded in full. Third-party payment charges, including PG processing fees and Brazilian IOF tax, are excluded.',
   'faq.a3': 'We recommend around R$ 3,000–5,000 for the first 1–2 months, or around R$ 10,000 for a more comfortable start.', 'faq.a4': 'Standard includes 2 weeks of temporary accommodation after arrival; All-In includes 1 month of accommodation in Seoul. All-In Korean classes begin about 2 weeks after arrival.',
-  'payment.iofNote': 'International card payments may incur Brazilian IOF (3.5%) and separate card issuer exchange fees.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504'
+  'payment.iofNote': 'International card payments may incur Brazilian IOF (3.5%) and separate card issuer exchange fees.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504',
+  'payment.paypalPending': 'PayPal coming soon'
 });
 Object.assign(I18N.pt, {
   'business.name': 'Nome empresarial: H&G (에이치앤지)',
@@ -707,7 +709,8 @@ Object.assign(I18N.pt, {
   'faq.q1': 'Preciso falar coreano?', 'faq.a1': 'Você pode realizar as etapas básicas de adaptação sem falar coreano. Para ter acesso a oportunidades de emprego mais amplas e melhores e aproveitar bem o Working Holiday, recomendamos aprender coreano antes ou escolher um plano com aulas de coreano.',
   'faq.q2': 'Se meu visto for negado, a taxa também é reembolsada?', 'faq.a2': 'Com o comunicado oficial de recusa do visto, antes do início dos serviços locais, o valor do programa H&G é reembolsado integralmente. Taxas de terceiros, incluindo a taxa de processamento do PG e o IOF brasileiro, não são reembolsadas.',
   'faq.a3': 'Recomendamos cerca de R$ 3.000–5.000 para os primeiros 1–2 meses, ou cerca de R$ 10.000 para começar com mais tranquilidade.', 'faq.a4': 'O Standard inclui 2 semanas de hospedagem temporária logo após a chegada; o All-In inclui 1 mês de hospedagem em Seul. As aulas de coreano do All-In começam cerca de 2 semanas após a chegada.',
-  'payment.iofNote': 'Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504'
+  'payment.iofNote': 'Pagamentos com cartão internacional podem ter IOF brasileiro (3,5%) e taxa de câmbio da operadora cobrados à parte.', 'footer.whatsapp': 'WhatsApp: +82-10-8652-3504',
+  'payment.paypalPending': 'PayPal em preparação'
 });
 Object.assign(I18N.ko, {
   'pricing.title': '목적과 예산에 맞는 서울 정착 플랜',

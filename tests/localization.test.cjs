@@ -46,3 +46,10 @@ test('footer business details keep the same official identifiers in every langua
   assert.match(dictionaries.en['business.address'], /South Korea/u);
   assert.match(dictionaries.pt['business.address'], /Coreia do Sul/u);
 });
+
+test('PayPal homepage button is localized and cannot initiate an unconfigured payment', () => {
+  assert.match(html, /<button[^>]*payment-badge--paypal[^>]*type="button"[^>]*disabled[^>]*data-i18n="payment\.paypalPending"/u);
+  assert.equal(dictionaries.ko['payment.paypalPending'], 'PayPal 결제 준비 중');
+  assert.equal(dictionaries.en['payment.paypalPending'], 'PayPal coming soon');
+  assert.equal(dictionaries.pt['payment.paypalPending'], 'PayPal em preparação');
+});
