@@ -705,7 +705,17 @@ async function handleApi(req, res, pathname) {
     if (order.status === 'refunded' || order.status === 'refund_pending' || order.refundStatus === 'success') return sendJson(res, 409, { error: '이미 환불 요청된 주문입니다.' });
     if (order.provider === 'payverse' && order.status !== 'paid') return sendJson(res, 409, { error: '결제 완료가 검증되지 않은 주문입니다.' });
     let refund;
-    if (order.provider === 'payverse') {
+        if (order.provider === 'paypal') {
+      if (!paypalEnabled()) return sendJson(res, 503, { error: 'PayPal is not enabled.' });
+      if (order.status !== 'paid') return sendJson(res, 409, { error: 'Only paid PayPal orders can be refunded.' });
+      const captureId = cleanText(order.providerPaymentId, 80);
+      refund = await paypalRequest('/v2/payments/captures/' + encodeURIComponent(captureId) + '/refund', {
+        amount: { currency_code: 'BRL', value: Number(order.amount).toFixed(2) },
+      }, 'refund-' + order.id);
+      if (refund.status === 'COMPLETED') refund.resultStatus = 'SUCCESS';
+      else if (refund.status === 'PENDING') refund.resultStatus = 'PENDING';
+      else return sendJson(res, 502, { error: 'PayPal refund ' + String(refund.status || 'failed') + '.' });
+    } else if (order.provider === 'payverse') {
       if (!payverseEnabled()) return sendJson(res, 503, { error: 'PayVerse is not enabled.' });
       const reqDate = new Date().toISOString().replace(/[-:TZ.]/g, '').slice(0, 14);
       const amount = String(Number(order.amount));
