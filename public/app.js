@@ -894,7 +894,8 @@ let checkoutGeneration = 0;
 let paypalAvailableForPlan = false;
 function syncCheckoutButton() {
   const pay = document.querySelector('#paypal-pay-button');
-  if (pay) pay.disabled = !(paypalAvailableForPlan && form?.matches(':valid') && dialog?.open);
+  const applicationIsValid = form?.checkValidity() ?? false;
+  if (pay) pay.disabled = !(paypalAvailableForPlan && applicationIsValid && dialog?.open);
 }
 form?.addEventListener('input', syncCheckoutButton);
 form?.addEventListener('change', syncCheckoutButton);
