@@ -886,7 +886,18 @@ function applyLanguage(next) {
 
 }
 
+let checkoutGeneration = 0;
+let paypalAvailableForPlan = false;
+function syncCheckoutButton() {
+  const pay = document.querySelector('#paypal-pay-button');
+  if (pay) pay.disabled = !(paypalAvailableForPlan && form?.matches(':valid') && dialog?.open);
+}
+form?.addEventListener('input', syncCheckoutButton);
+form?.addEventListener('change', syncCheckoutButton);
 function resetDialog() {
+  checkoutGeneration++;
+  paypalAvailableForPlan = false;
+  syncCheckoutButton();
   if (form) {
     form.hidden = false;
     form.reset();
@@ -945,10 +956,12 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
       if (checkoutAmount) checkoutAmount.textContent = formatBrl(form.dataset.amount);
     }
     dialog?.showModal();
+    const generation = checkoutGeneration;
     try {
       const response = await fetch('/api/payment-provider');
       if (!response.ok) return;
       const providerInfo = await response.json();
+      if (generation !== checkoutGeneration || !dialog?.open) return;
       const selectedPrice = providerInfo.plans?.[button.dataset.plan];
       if (selectedPrice?.currency === 'BRL' && Number(selectedPrice.amount) > 0 && form) {
         form.dataset.amount = String(selectedPrice.amount);
@@ -964,8 +977,10 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
         }
       }
       if (paypalButton && dialog?.open) {
-        paypalButton.disabled = !providerInfo.providers?.some((provider) => provider.id === 'paypal' && (!isSandboxTest || provider.mode === 'sandbox'));
-        if (!paypalButton.disabled) {
+        paypalAvailableForPlan = (isSandboxTest || (selectedPrice?.currency === 'BRL' && Number(selectedPrice.amount) > 0)) &&
+          providerInfo.providers?.some((provider) => provider.id === 'paypal' && provider.currency === 'BRL' && (!isSandboxTest || provider.mode === 'sandbox'));
+        syncCheckoutButton();
+        if (paypalAvailableForPlan) {
           paypalButton.dataset.i18n = 'form.paypal';
           paypalButton.textContent = I18N[language]['form.paypal'];
         }
