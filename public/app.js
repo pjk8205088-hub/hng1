@@ -576,7 +576,8 @@ Object.assign(I18N.ko, {
   'checkout.refundRequest': '이 주문의 환불 요청하기',
   'pricing.note': '정착 서비스는 베이직·스탠다드·올인 3개 플랜입니다. R$100 상품은 별도 샌드박스 결제 테스트용이며 현재 결제할 수 없습니다.',
   'footer.privacy': '개인정보처리방침',
-  'contact.paymentsNote': '판매통화는 브라질 헤알(BRL, R$)입니다. 최종 가격 확정과 결제 검증 후 결제 기능을 안내합니다.',
+  'contact.paymentsNote': '판매통화는 브라질 헤알(BRL, R$)이며 결제 수단은 PayPal입니다. 버튼이 활성화된 경우에만 결제할 수 있습니다.',
+  'form.note': '신청 정보를 입력한 뒤 PayPal에서 결제를 완료하세요.',
   'hero.title': '한국 워킹홀리데이, 서울 현지 정착 큐레이션',
   'hero.highlightHousing': '주거 큐레이션',
   'hero.highlightJobs': '일자리 큐레이션',
@@ -600,19 +601,19 @@ Object.assign(I18N.ko, {
   'plans.basic.four': '기본 OT',
   'plans.basic.five': '웰컴패키지 (베이직 전용 키트)',
   'plans.basic.six': '숙소 제외',
-  'plans.basic.cta': '상담하기',
+  'plans.basic.cta': '신청 및 PayPal 결제',
   'plans.standard.title': '스탠다드(Standard) — 2주 임시 숙소',
   'plans.standard.one': '베이직 전체 포함',
   'plans.standard.two': '입국 직후 2주 기초 임시 숙소',
   'plans.standard.three': '주거·일자리·생활 정착 맞춤 큐레이션',
   'plans.standard.four': '스탠다드 웰컴패키지 업그레이드',
-  'plans.standard.cta': '상담하기',
+  'plans.standard.cta': '신청 및 PayPal 결제',
   'plans.allin.title': '올인(All-In) — 1개월 숙소 + 한국어',
   'plans.allin.one': '베이직 전체 포함 (2주 임시 숙소 제외)',
   'plans.allin.two': '서울 1개월 숙소',
   'plans.allin.three': '한국어 기초 코스 (2주)',
   'plans.allin.four': '숙소 웰컴패키지 업그레이드',
-  'plans.allin.cta': '상담하기',
+  'plans.allin.cta': '신청 및 PayPal 결제',
   'pricing.note': '주거·일자리·생활 정착 큐레이션과 기간은 3개 서비스 플랜 공통입니다. R$100 상품은 별도 샌드박스 결제 테스트용이며 현재 결제할 수 없습니다.',
   'services.copy': '워킹홀리데이 체류자의 목적과 예산에 맞춰 주거·일자리·생활 정착을 서울 현지에서 직접 설계해 드립니다.',
   'services.one': '맞춤형 취업처 큐레이션',
@@ -657,16 +658,17 @@ Object.assign(I18N.en, {
   'checkout.refundRequest': 'Request a refund for this order',
   'pricing.note': 'Basic, Standard and All-In are the three service plans. The R$100 product is a separate sandbox payment test and cannot currently be purchased.',
   'footer.privacy': 'Privacy Policy',
-  'contact.paymentsNote': 'The sales currency is Brazilian real (BRL, R$). Payment will be available after final prices and payment verification.',
+  'contact.paymentsNote': 'Prices are in Brazilian real (BRL, R$). PayPal is the only checkout method; payment is available when the button is enabled.',
+  'form.note': 'Enter your application details, then complete payment with PayPal.',
   'hero.title': 'Korea Working Holiday, curated local settlement in Seoul',
   'hero.highlightHousing': 'Housing curation', 'hero.highlightJobs': 'Job curation', 'hero.highlightCare': 'Settlement care',
   'hero.panelTitle': 'Basic — no accommodation', 'hero.panelBody': 'Personalized housing, job and settlement curation (accommodation not included).',
   'plans.basic.description': 'Personalized housing, job and settlement curation (accommodation not included).',
   'hero.panelOne': 'Personalized housing, job and settlement curation', 'hero.panelTwo': 'Care Day (ARC + bank account)', 'hero.panelThree': 'SIM activation support', 'hero.panelFour': 'Basic orientation', 'hero.panelFive': 'Basic welcome kit', 'hero.panelSix': 'Accommodation not included', 'hero.panelButton': 'Ask us ↗',
   'plans.pricePending': 'R$ price to be confirmed', 'plans.stayFootnote': '* In-person accommodation check-in accompaniment is not provided.',
-  'plans.basic.title': 'Basic — no accommodation', 'plans.basic.one': 'Personalized housing, job and settlement curation', 'plans.basic.two': 'Care Day (ARC + bank account)', 'plans.basic.three': 'SIM activation support', 'plans.basic.four': 'Basic orientation', 'plans.basic.five': 'Basic welcome kit', 'plans.basic.six': 'Accommodation not included', 'plans.basic.cta': 'Ask us',
-  'plans.standard.title': 'Standard — 2-week temporary stay', 'plans.standard.one': 'Everything in Basic', 'plans.standard.two': '2 weeks of basic temporary accommodation after arrival', 'plans.standard.three': 'Personalized housing, job and settlement curation', 'plans.standard.four': 'Upgraded Standard welcome kit', 'plans.standard.cta': 'Ask us',
-  'plans.allin.title': 'All-In — 1-month stay + Korean', 'plans.allin.one': 'Everything in Basic (not the Standard 2-week stay)', 'plans.allin.two': '1 month of accommodation in Seoul', 'plans.allin.three': '2-week basic Korean course', 'plans.allin.four': 'Upgraded accommodation welcome kit', 'plans.allin.cta': 'Ask us',
+  'plans.basic.title': 'Basic — no accommodation', 'plans.basic.one': 'Personalized housing, job and settlement curation', 'plans.basic.two': 'Care Day (ARC + bank account)', 'plans.basic.three': 'SIM activation support', 'plans.basic.four': 'Basic orientation', 'plans.basic.five': 'Basic welcome kit', 'plans.basic.six': 'Accommodation not included', 'plans.basic.cta': 'Apply and pay with PayPal',
+  'plans.standard.title': 'Standard — 2-week temporary stay', 'plans.standard.one': 'Everything in Basic', 'plans.standard.two': '2 weeks of basic temporary accommodation after arrival', 'plans.standard.three': 'Personalized housing, job and settlement curation', 'plans.standard.four': 'Upgraded Standard welcome kit', 'plans.standard.cta': 'Apply and pay with PayPal',
+  'plans.allin.title': 'All-In — 1-month stay + Korean', 'plans.allin.one': 'Everything in Basic (not the Standard 2-week stay)', 'plans.allin.two': '1 month of accommodation in Seoul', 'plans.allin.three': '2-week basic Korean course', 'plans.allin.four': 'Upgraded accommodation welcome kit', 'plans.allin.cta': 'Apply and pay with PayPal',
   'pricing.note': 'Curation and its duration are the same across the three service plans. The separate R$100 sandbox test product cannot currently be purchased.', 'services.copy': 'We design housing, job opportunities and local settlement in Seoul around each Working Holiday visitor’s goals and budget.', 'services.one': 'Personalized job-opportunity curation', 'services.two': 'Personalized housing curation', 'partner.instagram': '@ansa.tour',
   'faq.q1': 'Do I need to speak Korean?', 'faq.a1': 'You can complete the basic settlement steps without speaking Korean. For wider and better job opportunities and a successful Working Holiday, we recommend learning Korean in advance or choosing a plan with Korean classes.',
   'faq.q2': 'Are the fees refunded if my visa is denied?', 'faq.a2': 'If you submit an official visa-denial notice before local services begin, the H&G program fee is refunded in full. Third-party payment charges, including PG processing fees and Brazilian IOF tax, are excluded.',
@@ -703,16 +705,17 @@ Object.assign(I18N.pt, {
   'checkout.refundRequest': 'Solicitar reembolso deste pedido',
   'pricing.note': 'Basic, Standard e All-In são os três planos de serviço. O produto R$100 é um teste de pagamento sandbox separado e não pode ser comprado no momento.',
   'footer.privacy': 'Política de Privacidade',
-  'contact.paymentsNote': 'A moeda de venda é o real brasileiro (BRL, R$). O pagamento será disponibilizado após a confirmação dos preços finais e a validação do pagamento.',
+  'contact.paymentsNote': 'Os preços estão em reais (BRL, R$). O PayPal é a única forma de pagamento; pague somente quando o botão estiver ativo.',
+  'form.note': 'Preencha a inscrição e conclua o pagamento pelo PayPal.',
   'hero.title': 'Working Holiday na Coreia, curadoria local para se estabelecer em Seul',
   'hero.highlightHousing': 'Curadoria de moradia', 'hero.highlightJobs': 'Curadoria de emprego', 'hero.highlightCare': 'Apoio para se estabelecer',
   'hero.panelTitle': 'Basic — sem hospedagem', 'hero.panelBody': 'Curadoria personalizada de moradia, emprego e adaptação (sem hospedagem).',
   'plans.basic.description': 'Curadoria personalizada de moradia, emprego e adaptação (sem hospedagem).',
   'hero.panelOne': 'Curadoria de moradia, emprego e adaptação', 'hero.panelTwo': 'Care Day (registro de estrangeiro + conta bancária)', 'hero.panelThree': 'Apoio para ativar o chip SIM', 'hero.panelFour': 'Orientação inicial (OT)', 'hero.panelFive': 'Kit de boas-vindas Basic', 'hero.panelSix': 'Hospedagem não incluída', 'hero.panelButton': 'Fale conosco ↗',
   'plans.pricePending': 'Preço em R$ a confirmar', 'plans.stayFootnote': '* Não oferecemos acompanhamento presencial no check-in da hospedagem.',
-  'plans.basic.title': 'Basic — sem hospedagem', 'plans.basic.one': 'Curadoria de moradia, emprego e adaptação', 'plans.basic.two': 'Care Day (registro de estrangeiro + conta bancária)', 'plans.basic.three': 'Apoio para ativar o chip SIM', 'plans.basic.four': 'Orientação inicial (OT)', 'plans.basic.five': 'Kit de boas-vindas Basic', 'plans.basic.six': 'Hospedagem não incluída', 'plans.basic.cta': 'Fale conosco',
-  'plans.standard.title': 'Standard — hospedagem temporária de 2 semanas', 'plans.standard.one': 'Tudo do Basic', 'plans.standard.two': 'Hospedagem temporária básica por 2 semanas após a chegada', 'plans.standard.three': 'Curadoria de moradia, emprego e adaptação', 'plans.standard.four': 'Kit de boas-vindas Standard aprimorado', 'plans.standard.cta': 'Fale conosco',
-  'plans.allin.title': 'All-In — 1 mês de hospedagem + coreano', 'plans.allin.one': 'Tudo do Basic (sem as 2 semanas do Standard)', 'plans.allin.two': '1 mês de hospedagem em Seul', 'plans.allin.three': 'Curso básico de coreano por 2 semanas', 'plans.allin.four': 'Kit de boas-vindas aprimorado para hospedagem', 'plans.allin.cta': 'Fale conosco',
+  'plans.basic.title': 'Basic — sem hospedagem', 'plans.basic.one': 'Curadoria de moradia, emprego e adaptação', 'plans.basic.two': 'Care Day (registro de estrangeiro + conta bancária)', 'plans.basic.three': 'Apoio para ativar o chip SIM', 'plans.basic.four': 'Orientação inicial (OT)', 'plans.basic.five': 'Kit de boas-vindas Basic', 'plans.basic.six': 'Hospedagem não incluída', 'plans.basic.cta': 'Inscrever-se e pagar com PayPal',
+  'plans.standard.title': 'Standard — hospedagem temporária de 2 semanas', 'plans.standard.one': 'Tudo do Basic', 'plans.standard.two': 'Hospedagem temporária básica por 2 semanas após a chegada', 'plans.standard.three': 'Curadoria de moradia, emprego e adaptação', 'plans.standard.four': 'Kit de boas-vindas Standard aprimorado', 'plans.standard.cta': 'Inscrever-se e pagar com PayPal',
+  'plans.allin.title': 'All-In — 1 mês de hospedagem + coreano', 'plans.allin.one': 'Tudo do Basic (sem as 2 semanas do Standard)', 'plans.allin.two': '1 mês de hospedagem em Seul', 'plans.allin.three': 'Curso básico de coreano por 2 semanas', 'plans.allin.four': 'Kit de boas-vindas aprimorado para hospedagem', 'plans.allin.cta': 'Inscrever-se e pagar com PayPal',
   'pricing.note': 'A curadoria e sua duração são iguais nos três planos de serviço. O produto de teste sandbox R$100 separado não pode ser comprado no momento.', 'services.copy': 'Planejamos pessoalmente sua moradia, suas oportunidades de emprego e sua adaptação local em Seul conforme seus objetivos e orçamento de Working Holiday.', 'services.one': 'Curadoria personalizada de oportunidades de emprego', 'services.two': 'Curadoria personalizada de moradia', 'partner.instagram': '@ansa.tour',
   'faq.q1': 'Preciso falar coreano?', 'faq.a1': 'Você pode realizar as etapas básicas de adaptação sem falar coreano. Para ter acesso a oportunidades de emprego mais amplas e melhores e aproveitar bem o Working Holiday, recomendamos aprender coreano antes ou escolher um plano com aulas de coreano.',
   'faq.q2': 'Se meu visto for negado, a taxa também é reembolsada?', 'faq.a2': 'Com o comunicado oficial de recusa do visto, antes do início dos serviços locais, o valor do programa H&G é reembolsado integralmente. Taxas de terceiros, incluindo a taxa de processamento do PG e o IOF brasileiro, não são reembolsadas.',
@@ -786,7 +789,7 @@ async function enableSandboxTestIfAvailable() {
     const response = await fetch('/api/payment-provider');
     if (!response.ok) return;
     const info = await response.json();
-    const ready = info.providers?.some((provider) => ['payverse', 'paypal'].includes(provider.id) && provider.mode === 'sandbox' && provider.currency === 'BRL');
+    const ready = info.providers?.some((provider) => provider.id === 'paypal' && provider.mode === 'sandbox' && provider.currency === 'BRL');
     if (!ready) return;
     button.disabled = false;
     button.dataset.i18n = 'plans.test100.ready';
@@ -815,20 +818,25 @@ async function updatePayPalAvailability() {
       badge.dataset.i18n = 'payment.paypalReady';
       badge.textContent = I18N[language]['payment.paypalReady'];
     }
-    for (const button of document.querySelectorAll('.paypal-plan-button')) {
+    for (const button of document.querySelectorAll('.plan-checkout-button')) {
       const price = info.plans?.[button.dataset.plan];
-      if (!paypalReady || !price || price.currency !== 'BRL') continue;
+      if (!price || price.currency !== 'BRL' || !Number.isFinite(Number(price.amount)) || Number(price.amount) <= 0) continue;
       button.dataset.amount = String(price.amount);
-      button.hidden = false;
-      button.disabled = false;
-      const label = button.closest('.plan-card')?.querySelector('[data-i18n="plans.pricePending"]');
+      const label = button.closest('.plan-card')?.querySelector('[data-i18n="plans.pricePending"], [data-price-brl]');
       if (label) {
         label.removeAttribute('data-i18n');
         label.dataset.priceBrl = String(price.amount);
         label.textContent = formatBrl(price.amount);
       }
     }
-  } catch { /* PayPal remains unavailable until server configuration is verified. */ }
+    const featuredPrice = info.plans?.basic;
+    const featuredLabel = document.querySelector('.panel-price [data-i18n="plans.pricePending"], .panel-price [data-price-brl]');
+    if (featuredLabel && featuredPrice?.currency === 'BRL' && Number(featuredPrice.amount) > 0) {
+      featuredLabel.removeAttribute('data-i18n');
+      featuredLabel.dataset.priceBrl = String(featuredPrice.amount);
+      featuredLabel.textContent = formatBrl(featuredPrice.amount);
+    }
+  } catch { /* Keep prices and checkout unavailable until the server responds. */ }
 }
 
 function applyLanguage(next) {
@@ -910,10 +918,7 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
   button.addEventListener('click', async () => {
     resetDialog();
     const isSandboxTest = button.dataset.plan === 'test-100';
-    document.querySelectorAll('#application-form .payment-cta').forEach((cta) => {
-      cta.hidden = isSandboxTest;
-      cta.disabled = isSandboxTest;
-    });
+    document.querySelectorAll('#application-form .payment-cta').forEach((cta) => { cta.hidden = false; });
     if (isSandboxTest) showCheckoutStatus('checkout.sandboxOnly');
     else if (checkoutStatus) checkoutStatus.hidden = true;
     if (refundRequestLink) refundRequestLink.hidden = true;
@@ -944,6 +949,13 @@ document.querySelectorAll('[data-open-application]').forEach((button) => {
       const response = await fetch('/api/payment-provider');
       if (!response.ok) return;
       const providerInfo = await response.json();
+      const selectedPrice = providerInfo.plans?.[button.dataset.plan];
+      if (selectedPrice?.currency === 'BRL' && Number(selectedPrice.amount) > 0 && form) {
+        form.dataset.amount = String(selectedPrice.amount);
+        const amountField = form.querySelector('input[name="amount"]');
+        if (amountField) amountField.value = form.dataset.amount;
+        if (checkoutAmount) checkoutAmount.textContent = formatBrl(selectedPrice.amount);
+      }
       if (payverseButton && dialog?.open) {
         payverseButton.disabled = !providerInfo.providers?.some((provider) => provider.id === 'payverse' && (!isSandboxTest || provider.mode === 'sandbox'));
         if (!payverseButton.disabled) {
@@ -991,7 +1003,7 @@ document.querySelector('[data-config-link="ansaWebsite"]')?.addEventListener('cl
 });
 
 form?.addEventListener('submit', async (event) => {
-  const requestedProvider = ['dlocal-go', 'payverse', 'paypal'].includes(event.submitter?.value) ? event.submitter.value : '';
+  const requestedProvider = event.submitter?.value === 'paypal' ? 'paypal' : '';
   if (requestedProvider) {
     event.preventDefault();
     try {
@@ -1043,15 +1055,10 @@ form?.addEventListener('submit', async (event) => {
       if (!providerInfo.enabled) {
         throw new Error('현재 결제 PG가 아직 활성화되지 않았습니다. 관리자에게 문의해 주세요.');
       }
-      const provider = requestedProvider || providerInfo.provider;
-      const providerPath = provider === 'payverse'
-        ? '/api/payments/payverse'
-        : provider === 'paypal'
-        ? '/api/payments/paypal'
-        : provider === 'ebanx'
-        ? '/api/payments/ebanx/pix'
-        : '/api/payments/dlocal-go';
-      const paymentResponse = await fetch(providerPath, {
+      if (requestedProvider !== 'paypal' || !providerInfo.providers?.some(({ id }) => id === 'paypal')) {
+        throw new Error('PayPal checkout is not available.');
+      }
+      const paymentResponse = await fetch('/api/payments/paypal', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...data, ...checkoutRecord, orderId: checkoutRecord.id }),

@@ -212,10 +212,8 @@ function payverseEnabled() {
 function paypalEnabled() {
   const mode = process.env.PAYPAL_MODE || 'sandbox';
   if (process.env.PAYPAL_ENABLED !== 'true' || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) return false;
-  // PayPal developer mode explicitly permits Sandbox checkout on the public
-  // production host without ever switching to the live PayPal API.
   if (mode === 'sandbox') {
-    return process.env.PAYPAL_DEVELOPER_MODE === 'true';
+    return process.env.RAILWAY_ENVIRONMENT_NAME !== 'production';
   }
   return mode === 'live'
     && process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
@@ -374,7 +372,10 @@ async function handleApi(req, res, pathname) {
     const body = await readJson(req, 16 * 1024);
     const email = cleanText(body.email, 160).toLowerCase();
     const password = String(body.password ?? '');
-    if (email !== process.env.ADMIN_EMAIL.toLowerCase() || password !== process.env.ADMIN_PASSWORD) {
+    const adminEmails = [process.env.ADMIN_EMAIL, ...(process.env.ADMIN_EMAIL_ALIASES || '').split(',')]
+      .map((value) => cleanText(value, 160).toLowerCase())
+      .filter(Boolean);
+    if (!adminEmails.includes(email) || password !== process.env.ADMIN_PASSWORD) {
       return sendJson(res, 401, { error: '이메일 또는 비밀번호가 올바르지 않습니다.' });
     }
     const token = createSession();
@@ -398,7 +399,7 @@ async function handleApi(req, res, pathname) {
     const now = new Date();
     const selectedPlan = resolvePlan(body.plan);
     if (!selectedPlan) return sendJson(res, 400, { error: 'Plan price is not approved or this test product is unavailable.' });
-    if (selectedPlan.testOnly && !payverseEnabled() && !paypalEnabled()) return sendJson(res, 503, { error: 'Sandbox payment is not available.' });
+    if (selectedPlan.testOnly && (!paypalEnabled() || process.env.PAYPAL_MODE !== 'sandbox')) return sendJson(res, 503, { error: 'PayPal Sandbox payment is not available.' });
     const order = {
       id: cleanText(body.id, 80) || `CHK-${Date.now()}`,
       customer: cleanText(body.customer || body.name, 120) || 'Cliente sem nome',
@@ -436,12 +437,9 @@ async function handleApi(req, res, pathname) {
   }
 
   if (pathname === '/api/payment-provider' && req.method === 'GET') {
-    const providers = [
-      ...(paypalEnabled() ? [{ id: 'paypal', label: 'PayPal', mode: process.env.PAYPAL_MODE || 'sandbox', currency: 'BRL', methods: ['wallet'] }] : []),
-      ...(payverseEnabled() ? [{ id: 'payverse', label: 'PayVerse', mode: process.env.PAYVERSE_MODE || 'sandbox', currency: 'BRL', methods: ['card', 'wallet'] }] : []),
-      ...(ebanxEnabled() ? [{ id: 'ebanx', label: 'EBANX', methods: ['pix'] }] : []),
-      ...(dLocalGoEnabled() ? [{ id: 'dlocal-go', label: 'dLocal Go', methods: ['pix', 'card'] }] : []),
-    ];
+    const providers = paypalEnabled()
+      ? [{ id: 'paypal', label: 'PayPal', mode: process.env.PAYPAL_MODE || 'sandbox', currency: 'BRL', methods: ['wallet'] }]
+      : [];
     const provider = providers[0]?.id || 'unavailable';
     const plans = {};
     for (const key of planNames.keys()) {
@@ -481,6 +479,10 @@ async function handleApi(req, res, pathname) {
     order.paypalCurrency = 'BRL';
     saveData();
     return sendJson(res, 201, { ok: true, provider: 'paypal', checkoutUrl });
+  }
+
+  if (req.method === 'POST' && ['/api/payments/payverse', '/api/payments/ebanx/pix', '/api/payments/dlocal-go'].includes(pathname)) {
+    return sendJson(res, 410, { error: 'New checkout is available through PayPal only.' });
   }
 
   if (pathname === '/api/payments/paypal/return' && req.method === 'GET') {
