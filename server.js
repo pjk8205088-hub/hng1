@@ -11,6 +11,7 @@ const port = Number(process.env.PORT || 3000);
 const sessionTtlMs = 8 * 60 * 60 * 1000;
 const sessions = new Map();
 const planNames = new Map([
+  ['consultation-30', 'Consulta de adaptação em Seul (30 minutos)'],
   ['basic', 'Plano Basic'],
   ['standard', 'Plano Standard'],
   ['all-in', 'Plano All-In'],
@@ -133,6 +134,7 @@ function resolvePlan(value) {
   }
   const name = planNames.get(key);
   if (!name || process.env.HNG_PRICES_APPROVED !== 'true') return null;
+  if (key === 'consultation-30') return { name, amount: 100, testOnly: false };
   const variable = { basic: 'HNG_BASIC_PRICE_BRL', standard: 'HNG_STANDARD_PRICE_BRL', 'all-in': 'HNG_ALLIN_PRICE_BRL' }[key];
   const amount = Number(process.env[variable]);
   return Number.isFinite(amount) && amount > 0 ? { name, amount, testOnly: false } : null;
@@ -446,7 +448,9 @@ async function handleApi(req, res, pathname) {
       const plan = resolvePlan(key);
       if (plan) plans[key] = { amount: plan.amount, currency: 'BRL' };
     }
-    return sendJson(res, 200, { provider, providers, enabled: providers.length > 0, plans });
+    const enabled = providers.length > 0;
+    const status = enabled ? (providers[0].mode === 'live' ? 'live_ready' : 'sandbox_ready') : 'setup_pending';
+    return sendJson(res, 200, { status, provider, providers, enabled, plans });
   }
 
   if (pathname === '/api/payments/paypal' && req.method === 'POST') {

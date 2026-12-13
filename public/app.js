@@ -749,6 +749,10 @@ Object.assign(I18N.pt, {
 });
 for (const plan of ['basic', 'standard', 'allin']) I18N.pt[`plans.${plan}.newLabel`] = 'Preço';
 
+Object.assign(I18N.ko, {"consult.label":"서울 정착 상담","consult.title":"서울 정착 상담 30분","consult.duration":"상담 시간: 30분","consult.price":"금액","consult.cta":"PayPal로 상담 신청","pricing.note":"30분 상담은 별도 상품입니다."});
+Object.assign(I18N.en, {"consult.label":"Consultation","consult.title":"Seoul settlement consultation (30 minutes)","consult.duration":"Duration: 30 minutes","consult.price":"Price","consult.cta":"Book and pay with PayPal","pricing.note":"The 30-minute consultation is a separate service."});
+Object.assign(I18N.pt, {"consult.label":"Consulta","consult.title":"Consulta de adaptação em Seul (30 minutos)","consult.duration":"Duração: 30 minutos","consult.price":"Preço","consult.cta":"Agendar e pagar com PayPal","pricing.note":"A consulta de 30 minutos é um serviço separado."});
+
 function normalizeLanguage(value) {
   const key = String(value || '').toLowerCase();
   if (key === 'kr' || key === 'ko-kr') return 'ko';
