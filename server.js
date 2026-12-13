@@ -212,7 +212,11 @@ function payverseEnabled() {
 function paypalEnabled() {
   const mode = process.env.PAYPAL_MODE || 'sandbox';
   if (process.env.PAYPAL_ENABLED !== 'true' || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) return false;
-  if (mode === 'sandbox') return process.env.RAILWAY_ENVIRONMENT_NAME !== 'production';
+  // PayPal developer mode explicitly permits Sandbox checkout on the public
+  // production host without ever switching to the live PayPal API.
+  if (mode === 'sandbox') {
+    return process.env.PAYPAL_DEVELOPER_MODE === 'true';
+  }
   return mode === 'live'
     && process.env.RAILWAY_ENVIRONMENT_NAME === 'production'
     && process.env.PAYPAL_LIVE_ENABLED === 'true'
