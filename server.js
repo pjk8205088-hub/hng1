@@ -134,7 +134,7 @@ function resolvePlan(value) {
   }
   const name = planNames.get(key);
   if (!name || process.env.HNG_PRICES_APPROVED !== 'true') return null;
-  if (key === 'consultation-30') return { name, amount: 100, testOnly: false };
+  if (key === 'consultation-30') return { name, amount: 1, testOnly: false };
   const variable = { basic: 'HNG_BASIC_PRICE_BRL', standard: 'HNG_STANDARD_PRICE_BRL', 'all-in': 'HNG_ALLIN_PRICE_BRL' }[key];
   const amount = Number(process.env[variable]);
   return Number.isFinite(amount) && amount > 0 ? { name, amount, testOnly: false } : null;
