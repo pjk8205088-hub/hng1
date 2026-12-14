@@ -471,7 +471,7 @@ async function handleApi(req, res, pathname) {
       intent: 'CAPTURE',
       purchase_units: [{ reference_id: orderId, custom_id: orderId, description: selectedPlan.name,
         amount: { currency_code: 'BRL', value: selectedPlan.amount.toFixed(2) } }],
-      payment_source: { paypal: { experience_context: { user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
+      payment_source: { paypal: { experience_context: { landing_page: 'GUEST_CHECKOUT', user_action: 'PAY_NOW', shipping_preference: 'NO_SHIPPING',
         return_url: `${siteOrigin}/api/payments/paypal/return`, cancel_url: `${siteOrigin}/?payment=paypal-cancelled` } } },
     }, `create-${orderId}`);
     const checkoutUrl = created.links?.find((link) => ['payer-action', 'approve'].includes(link.rel))?.href;
