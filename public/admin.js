@@ -270,6 +270,8 @@ function statusLabel(status) {
       return '결제 완료';
     case 'refunded':
       return '환불 완료';
+    case 'partially_refunded':
+      return '부분 환불';
     case 'refund_pending':
       return '환불 처리 중';
     case 'refund_rejected':
@@ -284,6 +286,7 @@ function statusBadgeClass(status) {
     case 'paid':
       return 'badge-paid';
     case 'refunded':
+    case 'partially_refunded':
       return 'badge-refunded';
     case 'refund_pending':
       return 'badge-pending';
@@ -585,6 +588,7 @@ function openOrderDetails(orderId) {
   const order = state.orders.find((item) => item.id === orderId);
   if (!order) return;
   activeOrderId = order.id;
+  document.getElementById('modalRefundRecordBtn').disabled = !['paid', 'partially_refunded'].includes(order.status);
   document.getElementById('modalRefundBtn').disabled = ['refunded', 'refund_pending'].includes(order.status);
 
   document.getElementById('orderModalBody').innerHTML = `
@@ -874,6 +878,24 @@ function bindEvents() {
 
   document.getElementById('modalRefundBtn').addEventListener('click', () => {
     if (activeOrderId) refundOrder(activeOrderId);
+  });
+  document.getElementById('modalRefundRecordBtn')?.addEventListener('click', async () => {
+    const order = state.orders.find((item) => item.id === activeOrderId);
+    if (!order) return;
+    const input = prompt('PayPal에서 이미 환불한 누적 금액(BRL)을 입력하세요. 실제 환불은 실행하지 않습니다.', String(order.amount));
+    if (input === null) return;
+    const amount = Number(input);
+    if (!Number.isFinite(amount) || amount <= 0 || amount > Number(order.amount)) return toast('금액을 확인하세요.', 'danger');
+    if (!confirm(`외부에서 환불한 R$${amount.toFixed(2)}을 상태 기록으로 저장할까요?`)) return;
+    try {
+      const response = await fetch('/api/admin/orders/refund-record', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderId: order.id, amount }) });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || '기록 실패');
+      Object.assign(order, payload.order);
+      renderAll();
+      modalRefs.order.hide();
+      toast('외부 환불 상태를 기록했습니다.');
+    } catch (error) { toast(error.message, 'danger'); }
   });
 
   document.getElementById('partnerForm').addEventListener('submit', savePartnerCode);

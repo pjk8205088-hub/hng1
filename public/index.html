@@ -10,7 +10,7 @@
   <title>H&amp;G Agency | Seu Working Holiday na Coreia</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/config.js" defer></script>
-  <script src="/app.js?v=paypal-test-20261213" defer></script>
+  <script src="/app.js?v=checkout-return-20261216" defer></script>
 </head>
 <body class="notranslate" translate="no">
   <a class="skip-link" href="#main" data-i18n="nav.skip">Ir para o conteúdo</a>
@@ -207,7 +207,7 @@
           <article>
             <span>01</span>
             <div>
-              <h3 data-i18n="process.one.title">Preparação do visto com a ANSA</h3>
+              <h3 data-i18n="process.one.title">Preparação do visto</h3>
             <p data-i18n="process.one.body">Primeiro a pessoa fala com a ANSA por site, Instagram ou WhatsApp para entender o visto e a documentação.</p>
             </div>
           </article>
@@ -327,6 +327,14 @@
       </div>
     </section>
     <p class="form-note shell" id="paypal-result" role="status" hidden></p>
+    <dialog id="payment-complete-dialog" aria-labelledby="payment-complete-title">
+      <div class="dialog-head"><h2 id="payment-complete-title" data-i18n="receipt.title">결제/예약 완료</h2></div>
+      <p data-i18n="receipt.order">주문번호</p><strong id="receipt-order-id"></strong>
+      <div class="dialog-actions">
+        <a class="button button-primary" id="receipt-whatsapp" href="https://wa.me/821086523504" target="_blank" rel="noreferrer" data-i18n="receipt.whatsapp">왓츠앱 연결</a>
+        <button class="button button-ghost" type="button" id="receipt-close" data-i18n="receipt.close">닫기</button>
+      </div>
+    </dialog>
   </main>
 
   <footer class="site-footer">
@@ -407,8 +415,8 @@
       <label>
         <span data-i18n="form.arrival">Previsão de chegada</span>
         <select name="arrival">
-          <option data-i18n="form.first">Primeiro semestre de 2026</option>
-          <option data-i18n="form.second">Segundo semestre de 2026</option>
+          <option data-i18n="form.first">Primeiro semestre de 2027</option>
+          <option data-i18n="form.second">Segundo semestre de 2027</option>
           <option data-i18n="form.later">Ainda não decidi</option>
         </select>
       </label>

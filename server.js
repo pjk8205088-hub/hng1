@@ -493,6 +493,11 @@ async function handleApi(req, res, pathname) {
     const siteOrigin = process.env.PAYPAL_SITE_ORIGIN || 'https://hng1.com';
     const token = new URL(req.url, siteOrigin).searchParams.get('token');
     const order = data.orders.find((item) => item.provider === 'paypal' && item.paypalOrderId === token);
+    if (order?.status === 'paid') {
+      res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-success&orderId=${encodeURIComponent(order.id)}` });
+      res.end();
+      return;
+    }
     if (!paypalEnabled() || !order || order.status !== 'pending') return sendJson(res, 409, { error: 'PayPal order is not eligible for capture.' });
     let capture;
     try {
@@ -513,6 +518,17 @@ async function handleApi(req, res, pathname) {
     order.status = 'paid';
     order.paidAt = new Date().toISOString();
     saveData();
+    if (process.env.PAYPAL_MODE === 'live' && process.env.RESEND_API_KEY && process.env.HNG_EMAIL_FROM && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email)) {
+      try {
+        const response = await fetch('https://api.resend.com/emails', {
+          method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `hng-receipt-${order.id}` },
+          body: JSON.stringify({ from: process.env.HNG_EMAIL_FROM, to: [order.email], subject: 'H&G application confirmation', text: `Your H&G payment and application have been confirmed. Order: ${order.id}\nPlan: ${order.plan}\nWhatsApp: https://wa.me/821086523504` }),
+          signal: AbortSignal.timeout(10000),
+        });
+        order.confirmationEmailStatus = response.ok ? 'sent' : 'failed';
+      } catch { order.confirmationEmailStatus = 'failed'; }
+      saveData();
+    }
     res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-success&orderId=${encodeURIComponent(order.id)}` });
     res.end();
     return;
@@ -703,6 +719,20 @@ async function handleApi(req, res, pathname) {
 
   if (pathname === '/api/admin/state' && req.method === 'GET') {
     return sendJson(res, 200, data);
+  }
+
+  if (pathname === '/api/admin/orders/refund-record' && req.method === 'POST') {
+    const body = await readJson(req, 16 * 1024);
+    const order = data.orders.find((item) => item.id === cleanText(body.orderId, 80));
+    if (!order) return sendJson(res, 404, { error: '주문을 찾을 수 없습니다.' });
+    if (!['paid', 'partially_refunded'].includes(order.status)) return sendJson(res, 409, { error: '결제 완료 주문만 기록할 수 있습니다.' });
+    const amount = Number(body.amount);
+    if (!Number.isFinite(amount) || amount <= Number(order.refundedAmount || 0) || amount > Number(order.amount) || Math.abs(Math.round(amount * 100) - amount * 100) > 0.000001) return sendJson(res, 400, { error: '환불 누적 금액을 확인하세요.' });
+    order.manualRefunds = [...(order.manualRefunds || []), { total: amount, recordedAt: new Date().toISOString(), source: 'admin-external' }];
+    order.refundedAmount = amount;
+    order.status = amount === Number(order.amount) ? 'refunded' : 'partially_refunded';
+    saveData();
+    return sendJson(res, 200, { ok: true, order });
   }
 
   if (pathname === '/api/admin/orders/refund' && req.method === 'POST') {

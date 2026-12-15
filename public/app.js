@@ -752,6 +752,9 @@ for (const plan of ['basic', 'standard', 'allin']) I18N.pt[`plans.${plan}.newLab
 Object.assign(I18N.ko, {"consult.label":"서울 정착 상담","consult.title":"서울 정착 상담 30분","consult.duration":"상담 시간: 30분","consult.price":"금액","consult.cta":"PayPal로 상담 신청","pricing.note":"30분 상담은 별도 상품입니다."});
 Object.assign(I18N.en, {"consult.label":"Consultation","consult.title":"Seoul settlement consultation (30 minutes)","consult.duration":"Duration: 30 minutes","consult.price":"Price","consult.cta":"Book and pay with PayPal","pricing.note":"The 30-minute consultation is a separate service."});
 Object.assign(I18N.pt, {"consult.label":"Consulta","consult.title":"Consulta de adaptação em Seul (30 minutos)","consult.duration":"Duração: 30 minutos","consult.price":"Preço","consult.cta":"Agendar e pagar com PayPal","pricing.note":"A consulta de 30 minutos é um serviço separado."});
+Object.assign(I18N.ko, { 'form.first': '2027년 상반기', 'form.second': '2027년 하반기', 'services.one': '연 최대 3회 일자리 정보 큐레이션', 'receipt.title': '결제/예약 완료', 'receipt.order': '주문번호', 'receipt.whatsapp': '왓츠앱 연결', 'receipt.close': '닫기' });
+Object.assign(I18N.en, { 'form.first': 'First half of 2027', 'form.second': 'Second half of 2027', 'process.one.title': 'Visa preparation', 'services.one': 'Job information curation up to 3 times per year', 'receipt.title': 'Payment / booking complete', 'receipt.order': 'Order number', 'receipt.whatsapp': 'Connect on WhatsApp', 'receipt.close': 'Close' });
+Object.assign(I18N.pt, { 'form.first': 'Primeiro semestre de 2027', 'form.second': 'Segundo semestre de 2027', 'process.one.title': 'Preparação do visto', 'services.one': 'Curadoria de informações de emprego até 3 vezes por ano', 'receipt.title': 'Pagamento / reserva concluído', 'receipt.order': 'Número do pedido', 'receipt.whatsapp': 'Conectar pelo WhatsApp', 'receipt.close': 'Fechar' });
 
 function normalizeLanguage(value) {
   const key = String(value || '').toLowerCase();
@@ -1182,6 +1185,14 @@ async function showPayPalReturn() {
       const status = await response.json();
       if (!response.ok || !status.paid) return;
     } catch { return; }
+    const receipt = document.querySelector('#payment-complete-dialog');
+    if (receipt) {
+      document.querySelector('#receipt-order-id').textContent = orderId;
+      document.querySelector('#receipt-whatsapp').href = `https://wa.me/821086523504?text=${encodeURIComponent(`H&G order ${orderId}`)}`;
+      receipt.showModal();
+      document.querySelector('#receipt-close').onclick = () => receipt.close();
+      return;
+    }
   }
   const result = document.querySelector('#paypal-result');
   if (result) {
