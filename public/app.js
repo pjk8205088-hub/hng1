@@ -1178,16 +1178,29 @@ async function showPayPalReturn() {
   const paymentResult = params.get('payment');
   if (!['paypal-success', 'paypal-pending'].includes(paymentResult)) return;
   const orderId = params.get('orderId') || '';
+  let paidStatus = null;
   if (paymentResult === 'paypal-success') {
     if (!orderId) return;
     try {
       const response = await fetch(`/api/payments/paypal/status?orderId=${encodeURIComponent(orderId)}`);
       const status = await response.json();
       if (!response.ok || !status.paid) return;
+      paidStatus = status;
     } catch { return; }
     const receipt = document.querySelector('#payment-complete-dialog');
     if (receipt) {
       document.querySelector('#receipt-order-id').textContent = orderId;
+      const amountText = paidStatus?.amountText || '';
+      const messages = document.querySelector('#receipt-messages');
+      if (messages && amountText) {
+        document.querySelector('#receipt-message-en').textContent = `Your payment of ${amountText} has been completed successfully. A confirmation email has been sent to you.`;
+        document.querySelector('#receipt-message-pt').textContent = `Seu pagamento de ${amountText} foi concluído com sucesso. Um e-mail de confirmação foi enviado para você.`;
+        if (paidStatus.emailStatus !== 'sent') {
+          document.querySelector('#receipt-message-en').textContent = `Your payment of ${amountText} has been completed successfully.`;
+          document.querySelector('#receipt-message-pt').textContent = `Seu pagamento de ${amountText} foi concluído com sucesso.`;
+        }
+        messages.hidden = false;
+      }
       document.querySelector('#receipt-whatsapp').href = `https://wa.me/821086523504?text=${encodeURIComponent(`H&G order ${orderId}`)}`;
       receipt.showModal();
       document.querySelector('#receipt-close').onclick = () => receipt.close();

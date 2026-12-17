@@ -1604,3 +1604,6 @@ body::before,
     box-shadow: none !important;
   }
 }
+
+.receipt-messages { margin: 16px 0; display: grid; gap: 10px; }
+.receipt-message { margin: 0; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; line-height: 1.5; }

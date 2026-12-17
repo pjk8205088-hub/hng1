@@ -211,6 +211,101 @@ function payverseEnabled() {
         && process.env.PAYVERSE_LIVE_ENABLED === 'true'));
 }
 
+function formatBrl(amount) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(amount) || 0);
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+// Two payment-confirmed messages (English + Portuguese) with the paid amount.
+function paymentConfirmationMessages(order) {
+  const amount = formatBrl(order.amount);
+  const name = order.customer || 'Customer';
+  const paidAt = order.paidAt ? new Date(order.paidAt) : new Date();
+  const whatsapp = 'https://wa.me/821086523504';
+  const en = [
+    `Hello ${name},`,
+    '',
+    `Your payment of ${amount} has been completed successfully.`,
+    '',
+    `Order number: ${order.id}`,
+    `Product: ${order.plan}`,
+    `Amount paid: ${amount}`,
+    `Payment date: ${paidAt.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' })} (Brasília time)`,
+    '',
+    'Our team will contact you on WhatsApp shortly to schedule your next steps.',
+    `If you have any questions, reply to this email or message us: ${whatsapp}`,
+    '',
+    'Thank you for choosing H&G.',
+  ].join('\n');
+  const pt = [
+    `Olá ${name},`,
+    '',
+    `Seu pagamento de ${amount} foi concluído com sucesso.`,
+    '',
+    `Número do pedido: ${order.id}`,
+    `Produto: ${order.plan}`,
+    `Valor pago: ${amount}`,
+    `Data do pagamento: ${paidAt.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })} (horário de Brasília)`,
+    '',
+    'Nossa equipe entrará em contato pelo WhatsApp em breve para agendar os próximos passos.',
+    `Se tiver dúvidas, responda a este e-mail ou fale conosco: ${whatsapp}`,
+    '',
+    'Obrigado por escolher a H&G.',
+  ].join('\n');
+  return { amount, en, pt };
+}
+
+function paymentConfirmationEmail(order) {
+  const { amount, en, pt } = paymentConfirmationMessages(order);
+  const sandbox = order.provider === 'paypal' && process.env.PAYPAL_MODE !== 'live';
+  const prefix = sandbox ? '[TEST] ' : '';
+  const subject = `${prefix}H&G – Payment of ${amount} completed / Pagamento de ${amount} concluído`;
+  const text = `${en}\n\n----------------------------------------\n\n${pt}`;
+  const block = (title, body) => `<h2 style="font-size:18px;margin:0 0 12px">${escapeHtml(title)}</h2>`
+    + `<p style="margin:0;white-space:pre-line;line-height:1.6">${escapeHtml(body)}</p>`;
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:560px;margin:0 auto">'
+    + (sandbox ? '<p style="background:#fef3c7;padding:8px 12px;border-radius:6px">Sandbox test – no real money was charged.</p>' : '')
+    + block('Payment completed', en)
+    + '<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0">'
+    + block('Pagamento concluído', pt)
+    + '</div>';
+  return { subject, text, html };
+}
+
+async function sendPaymentConfirmationEmail(order) {
+  if (order.confirmationEmailStatus === 'sent') return;
+  if (!process.env.RESEND_API_KEY || !process.env.HNG_EMAIL_FROM) {
+    order.confirmationEmailStatus = 'not_configured';
+    saveData();
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email || '')) {
+    order.confirmationEmailStatus = 'invalid_email';
+    saveData();
+    return;
+  }
+  const { subject, text, html } = paymentConfirmationEmail(order);
+  const bcc = (process.env.HNG_EMAIL_ADMIN_BCC || '').split(',').map((item) => item.trim()).filter(Boolean);
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `hng-receipt-${order.id}` },
+      body: JSON.stringify({
+        from: process.env.HNG_EMAIL_FROM, to: [order.email], subject, text, html,
+        ...(bcc.length ? { bcc } : {}),
+        ...(process.env.HNG_EMAIL_REPLY_TO ? { reply_to: process.env.HNG_EMAIL_REPLY_TO } : {}),
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    order.confirmationEmailStatus = response.ok ? 'sent' : 'failed';
+    if (response.ok) order.confirmationEmailSentAt = new Date().toISOString();
+  } catch { order.confirmationEmailStatus = 'failed'; }
+  saveData();
+}
+
 function paypalEnabled() {
   const mode = process.env.PAYPAL_MODE || 'sandbox';
   if (process.env.PAYPAL_ENABLED !== 'true' || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) return false;
@@ -518,17 +613,7 @@ async function handleApi(req, res, pathname) {
     order.status = 'paid';
     order.paidAt = new Date().toISOString();
     saveData();
-    if (process.env.PAYPAL_MODE === 'live' && process.env.RESEND_API_KEY && process.env.HNG_EMAIL_FROM && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email)) {
-      try {
-        const response = await fetch('https://api.resend.com/emails', {
-          method: 'POST', headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `hng-receipt-${order.id}` },
-          body: JSON.stringify({ from: process.env.HNG_EMAIL_FROM, to: [order.email], subject: 'H&G application confirmation', text: `Your H&G payment and application have been confirmed. Order: ${order.id}\nPlan: ${order.plan}\nWhatsApp: https://wa.me/821086523504` }),
-          signal: AbortSignal.timeout(10000),
-        });
-        order.confirmationEmailStatus = response.ok ? 'sent' : 'failed';
-      } catch { order.confirmationEmailStatus = 'failed'; }
-      saveData();
-    }
+    await sendPaymentConfirmationEmail(order);
     res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-success&orderId=${encodeURIComponent(order.id)}` });
     res.end();
     return;
@@ -538,7 +623,12 @@ async function handleApi(req, res, pathname) {
     const orderId = new URL(req.url, 'https://hng1.com').searchParams.get('orderId');
     const order = data.orders.find((item) => item.provider === 'paypal' && item.id === orderId);
     if (!order) return sendJson(res, 404, { error: 'PayPal order not found.' });
-    return sendJson(res, 200, { paid: order.status === 'paid' });
+    if (order.status !== 'paid') return sendJson(res, 200, { paid: false });
+    return sendJson(res, 200, {
+      paid: true, amount: Number(order.amount), currency: order.paypalCurrency || 'BRL',
+      amountText: formatBrl(order.amount), plan: order.plan, paidAt: order.paidAt || '',
+      emailStatus: order.confirmationEmailStatus || 'not_sent',
+    });
   }
 
   if (pathname === '/api/payments/payverse' && req.method === 'POST') {
