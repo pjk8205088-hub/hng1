@@ -628,6 +628,34 @@ function openOrderDetails(orderId) {
       </div>
     </div>
   `;
+  const emailPanel = document.createElement('div');
+  emailPanel.className = 'col-12';
+  const emailCard = document.createElement('div');
+  emailCard.className = 'p-3 bg-white border rounded-4';
+  const heading = document.createElement('div');
+  heading.className = 'fw-semibold mb-2';
+  heading.textContent = '확인 이메일 발송 이력';
+  emailCard.append(heading);
+  const labels = { pending: '대기 중', sent: '발송 요청 수락', failed: '실패', not_configured: '발송 설정 없음', invalid_email: '이메일 형식 오류' };
+  const summary = document.createElement('div');
+  summary.textContent = `상태: ${labels[order.confirmationEmailStatus] || '기록 없음'} · 시도 ${order.confirmationEmailAttempts || 0}회`;
+  emailCard.append(summary);
+  const history = Array.isArray(order.confirmationEmailHistory) ? order.confirmationEmailHistory : [];
+  for (const entry of [...history].reverse()) {
+    const row = document.createElement('div');
+    row.className = 'small text-secondary mt-1';
+    const date = new Date(entry.at);
+    row.textContent = `${Number.isNaN(date.getTime()) ? '시각 미상' : date.toLocaleString()} · ${labels[entry.status] || '상태 미상'}`;
+    emailCard.append(row);
+  }
+  if (!history.length && order.confirmationEmailSentAt) {
+    const row = document.createElement('div');
+    row.className = 'small text-secondary mt-1';
+    row.textContent = `발송 요청 수락: ${new Date(order.confirmationEmailSentAt).toLocaleString()}`;
+    emailCard.append(row);
+  }
+  emailPanel.append(emailCard);
+  document.getElementById('orderModalBody').append(emailPanel);
   modalRefs.order.show();
 }
 

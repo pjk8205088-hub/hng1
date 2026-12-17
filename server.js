@@ -288,6 +288,11 @@ async function sendPaymentConfirmationEmail(order) {
     return;
   }
   const { subject, text, html } = paymentConfirmationEmail(order);
+  order.confirmationEmailAttempts = (order.confirmationEmailAttempts || 0) + 1;
+  order.confirmationEmailLastAttempt = new Date().toISOString();
+  const attempt = { at: order.confirmationEmailLastAttempt, status: 'pending' };
+  (order.confirmationEmailHistory ||= []).push(attempt);
+  saveData();
   const bcc = (process.env.HNG_EMAIL_ADMIN_BCC || '').split(',').map((item) => item.trim()).filter(Boolean);
   try {
     const response = await fetch('https://api.resend.com/emails', {
@@ -303,6 +308,7 @@ async function sendPaymentConfirmationEmail(order) {
     order.confirmationEmailStatus = response.ok ? 'sent' : 'failed';
     if (response.ok) order.confirmationEmailSentAt = new Date().toISOString();
   } catch { order.confirmationEmailStatus = 'failed'; }
+  attempt.status = order.confirmationEmailStatus;
   saveData();
 }
 
