@@ -6,7 +6,7 @@ const test = require('node:test');
 
 const source = fs.readFileSync(path.join(__dirname, '..', 'server.js'), 'utf8');
 const start = source.indexOf('function formatBrl(');
-const end = source.indexOf('async function sendPaymentConfirmationEmail(', start);
+const end = source.indexOf("const { createReceiptMailer }", start);
 const helpers = source.slice(start, end);
 
 function run(expr, env = {}) {
@@ -35,5 +35,6 @@ test('email contains both languages, escapes HTML and marks sandbox', () => {
 
 test('PayPal return sends the confirmation email after marking paid', () => {
   const handler = source.slice(source.indexOf("if (pathname === '/api/payments/paypal/return'"));
-  assert.ok(handler.indexOf("order.status = 'paid'") < handler.indexOf('await sendPaymentConfirmationEmail(order)'));
+  assert.ok(handler.indexOf("order.status = 'paid'") < handler.indexOf('void sendPaymentConfirmationEmail(order)'));
 });
+
