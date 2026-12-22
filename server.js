@@ -275,43 +275,27 @@ function paymentConfirmationEmail(order) {
   return { subject, text, html };
 }
 
-async function sendPaymentConfirmationEmail(order) {
-  if (order.confirmationEmailStatus === 'sent') return;
-  if (!process.env.RESEND_API_KEY || !process.env.HNG_EMAIL_FROM) {
-    order.confirmationEmailStatus = 'not_configured';
-    saveData();
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(order.email || '')) {
-    order.confirmationEmailStatus = 'invalid_email';
-    saveData();
-    return;
-  }
-  const { subject, text, html } = paymentConfirmationEmail(order);
-  order.confirmationEmailAttempts = (order.confirmationEmailAttempts || 0) + 1;
-  order.confirmationEmailLastAttempt = new Date().toISOString();
-  const attempt = { at: order.confirmationEmailLastAttempt, status: 'pending' };
-  (order.confirmationEmailHistory ||= []).push(attempt);
-  saveData();
-  const bcc = (process.env.HNG_EMAIL_ADMIN_BCC || '').split(',').map((item) => item.trim()).filter(Boolean);
-  try {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `hng-receipt-${order.id}` },
-      body: JSON.stringify({
-        from: process.env.HNG_EMAIL_FROM, to: [order.email], subject, text, html,
-        ...(bcc.length ? { bcc } : {}),
-        ...(process.env.HNG_EMAIL_REPLY_TO ? { reply_to: process.env.HNG_EMAIL_REPLY_TO } : {}),
-      }),
-      signal: AbortSignal.timeout(10000),
-    });
-    order.confirmationEmailStatus = response.ok ? 'sent' : 'failed';
-    if (response.ok) order.confirmationEmailSentAt = new Date().toISOString();
-  } catch { order.confirmationEmailStatus = 'failed'; }
-  attempt.status = order.confirmationEmailStatus;
-  saveData();
+const { createReceiptMailer } = require('./receipt-mailer');
+const receiptMailer = createReceiptMailer({
+  env: process.env, save: saveData, buildEmail: paymentConfirmationEmail,
+});
+
+function sendPaymentConfirmationEmail(order) {
+  return receiptMailer.send(order);
 }
 
+let receiptSweepRunning = false;
+async function retryPendingReceipts() {
+  if (receiptSweepRunning) return;
+  receiptSweepRunning = true;
+  try {
+    for (const order of data.orders) {
+      if (order.confirmationEmailQueuedAt && order.status === 'paid' && order.provider === 'paypal') {
+        await sendPaymentConfirmationEmail(order);
+      }
+    }
+  } finally { receiptSweepRunning = false; }
+}
 function paypalEnabled() {
   const mode = process.env.PAYPAL_MODE || 'sandbox';
   if (process.env.PAYPAL_ENABLED !== 'true' || !process.env.PAYPAL_CLIENT_ID || !process.env.PAYPAL_CLIENT_SECRET) return false;
@@ -618,8 +602,10 @@ async function handleApi(req, res, pathname) {
     order.providerPaymentId = payment.id;
     order.status = 'paid';
     order.paidAt = new Date().toISOString();
+    order.confirmationEmailQueuedAt = order.paidAt;
+    order.confirmationEmailStatus = 'pending';
     saveData();
-    await sendPaymentConfirmationEmail(order);
+    void sendPaymentConfirmationEmail(order).catch(() => console.warn('Receipt outbox persistence failed.'));
     res.writeHead(303, { Location: `${siteOrigin}/?payment=paypal-success&orderId=${encodeURIComponent(order.id)}` });
     res.end();
     return;
@@ -959,4 +945,12 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(port, () => {
   console.log(`H&G landing page listening on port ${port}`);
+  if (process.env.RAILWAY_SERVICE_NAME !== 'www-redirect') {
+    const sweep = () => retryPendingReceipts().catch(() => console.warn('Receipt outbox sweep failed.'));
+    sweep();
+    const timer = setInterval(sweep, 60000);
+    timer.unref();
+    server.on('close', () => clearInterval(timer));
+  }
 });
+
