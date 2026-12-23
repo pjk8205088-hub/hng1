@@ -1190,16 +1190,33 @@ async function showPayPalReturn() {
     const receipt = document.querySelector('#payment-complete-dialog');
     if (receipt) {
       document.querySelector('#receipt-order-id').textContent = orderId;
-      const amountText = paidStatus?.amountText || '';
-      const messages = document.querySelector('#receipt-messages');
-      if (messages && amountText) {
-        document.querySelector('#receipt-message-en').textContent = `Your payment of ${amountText} has been completed successfully. A confirmation email has been sent to you.`;
-        document.querySelector('#receipt-message-pt').textContent = `Seu pagamento de ${amountText} foi concluído com sucesso. Um e-mail de confirmação foi enviado para você.`;
-        if (paidStatus.emailStatus !== 'sent') {
-          document.querySelector('#receipt-message-en').textContent = `Your payment of ${amountText} has been completed successfully.`;
-          document.querySelector('#receipt-message-pt').textContent = `Seu pagamento de ${amountText} foi concluído com sucesso.`;
-        }
-        messages.hidden = false;
+      const lang = document.documentElement.lang.split('-')[0];
+      const copy = {
+        ko: ['결제가 완료되었습니다', 'H&G를 선택해 주셔서 감사합니다. 예약이 확정되었습니다.', '플랜', '서울 정착 상담 (30분)', '확인 메일을 발송했습니다. 스팸함도 확인해 주세요.', '확인 메일을 준비 중입니다.', '메일 발송을 확인하지 못했습니다. 주문번호로 문의해 주세요.', '다음 단계는 WhatsApp으로 안내해 드립니다.'],
+        en: ['Payment complete!', 'Thank you for choosing H&G Agency. Your booking is confirmed.', 'Plan', 'Seoul settlement consultation (30 min)', 'Confirmation email sent. Please check your spam folder too.', 'We’re preparing your confirmation email.', 'Email not confirmed. Contact us with your order number.', 'We’ll explain the next steps on WhatsApp.'],
+        pt: ['Pagamento concluído!', 'Obrigado por escolher a H&G Agency. Sua reserva está confirmada.', 'Plano', 'Consulta de adaptação em Seul (30 minutos)', 'Enviamos um e-mail de confirmação. Confira também o spam.', 'Estamos preparando seu e-mail de confirmação.', 'Não foi possível confirmar o envio. Fale conosco e informe o número do pedido.', 'Nossa equipe vai orientar você pelo WhatsApp sobre os próximos passos.']
+      };
+      const [title, thanks, label, consultation, sent, pending, failed, next] = copy[lang] || copy.en;
+      const plan = paidStatus.plan === copy.pt[3] ? consultation : (paidStatus.plan || '—').replace(/^Plano /, '');
+      const set = (id, value) => { receipt.querySelector('#' + id).textContent = value; };
+      set('payment-complete-title', title);
+      set('receipt-thanks', thanks);
+      set('receipt-plan-label', label);
+      set('receipt-plan', plan);
+      set('receipt-total', paidStatus.amountText);
+      set('receipt-next', next);
+      const updateEmail = status => set('receipt-email', status === 'sent' ? sent :
+        ['queued', 'sending', 'pending'].includes(status) ? pending : failed);
+      updateEmail(paidStatus.emailStatus);
+      if (['queued', 'sending', 'pending'].includes(paidStatus.emailStatus)) {
+        setTimeout(async () => {
+          if (!receipt.open) return;
+          try {
+            const response = await fetch(`/api/payments/paypal/status?orderId=${encodeURIComponent(orderId)}`, { cache: 'no-store' });
+            const latest = await response.json();
+            if (response.ok && latest.paid) updateEmail(latest.emailStatus);
+          } catch { /* Keep the last confirmed status. */ }
+        }, 3500);
       }
       document.querySelector('#receipt-whatsapp').href = `https://wa.me/821086523504?text=${encodeURIComponent(`H&G order ${orderId}`)}`;
       receipt.showModal();

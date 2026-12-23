@@ -1605,5 +1605,24 @@ body::before,
   }
 }
 
-.receipt-messages { margin: 16px 0; display: grid; gap: 10px; }
-.receipt-message { margin: 0; padding: 12px 14px; border-radius: 10px; background: #ecfdf5; color: #065f46; line-height: 1.5; }
+#payment-complete-dialog {
+  box-sizing:border-box; width:min(450px,94vw); max-height:90dvh; overflow:auto;
+  margin:auto; padding:clamp(18px,5vw,28px); border:0; border-radius:24px;
+  text-align:center; background:white; color:#132039; font:inherit; font-size:14px;
+  box-shadow:0 18px 70px #071c3933;
+}
+#payment-complete-dialog::backdrop { background:#0d1b32a1; backdrop-filter:blur(4px) }
+.receipt-check { display:grid; place-items:center; width:50px; height:50px; margin:auto; border-radius:50%; color:#1259bf; background:#e7f0ff; font-size:26px }
+#payment-complete-title { margin:16px 0 6px; font-size:23px; line-height:1.25; outline:none }
+#receipt-thanks { margin:0; color:#506381; line-height:1.5 }
+.receipt-details,.receipt-help { margin:16px 0; padding:15px; border:1px solid #dce6f5; border-radius:14px; background:#f7f9fc; text-align:left; line-height:1.5 }
+.receipt-details { display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px 12px }
+.receipt-details dt { color:#506381 }
+.receipt-details dd { text-align:right; margin:0; overflow-wrap:anywhere; font-weight:600 }
+#receipt-total { white-space:nowrap }
+.receipt-help { padding-left:30px; background:#eff6ff; color:#1b4376 }
+.receipt-help li + li { margin-top:5px }
+#payment-complete-dialog .dialog-actions { display:flex; gap:10px; flex-wrap:wrap }
+#payment-complete-dialog .button { min-height:46px; border-radius:25px; padding:10px 14px; width:auto; flex:1 0 auto }
+#receipt-whatsapp { flex-grow:5 !important }
+.receipt-contact { display:inline-block; margin-top:14px; font-size:13px; color:#1259bf }

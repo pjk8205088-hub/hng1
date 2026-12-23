@@ -8,9 +8,9 @@
   <meta name="google" content="notranslate">
   <meta http-equiv="Content-Language" content="pt-BR">
   <title>H&amp;G Agency | Seu Working Holiday na Coreia</title>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/styles.css?v=receipt-2">
   <script src="/config.js" defer></script>
-  <script src="/app.js?v=checkout-return-20261216" defer></script>
+  <script src="/app.js?v=receipt-2" defer></script>
 </head>
 <body class="notranslate" translate="no">
   <a class="skip-link" href="#main" data-i18n="nav.skip">Ir para o conteúdo</a>
@@ -328,16 +328,19 @@
     </section>
     <p class="form-note shell" id="paypal-result" role="status" hidden></p>
     <dialog id="payment-complete-dialog" aria-labelledby="payment-complete-title">
-      <div class="dialog-head"><h2 id="payment-complete-title" data-i18n="receipt.title">결제/예약 완료</h2></div>
-      <p data-i18n="receipt.order">주문번호</p><strong id="receipt-order-id"></strong>
-      <div class="receipt-messages" id="receipt-messages" hidden>
-        <p class="receipt-message" lang="en" id="receipt-message-en"></p>
-        <p class="receipt-message" lang="pt" id="receipt-message-pt"></p>
-      </div>
+      <span class="receipt-check" aria-hidden="true">✓</span>
+      <h2 id="payment-complete-title" tabindex="-1" autofocus></h2>
+      <p id="receipt-thanks"></p>
+      <dl class="receipt-details">
+        <dt data-i18n="receipt.order">주문번호</dt><dd id="receipt-order-id"></dd>
+        <dt id="receipt-plan-label"></dt><dd><span id="receipt-plan"></span> · <bdi id="receipt-total"></bdi></dd>
+      </dl>
+      <ul class="receipt-help"><li id="receipt-email" role="status"></li><li id="receipt-next"></li></ul>
       <div class="dialog-actions">
         <a class="button button-primary" id="receipt-whatsapp" href="https://wa.me/821086523504" target="_blank" rel="noreferrer" data-i18n="receipt.whatsapp">왓츠앱 연결</a>
         <button class="button button-ghost" type="button" id="receipt-close" data-i18n="receipt.close">닫기</button>
       </div>
+      <a class="receipt-contact" href="mailto:handgagency@gmail.com">handgagency@gmail.com</a>
     </dialog>
   </main>
 
