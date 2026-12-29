@@ -136,12 +136,30 @@ html, body {
   backdrop-filter: blur(14px);
 }
 
-.metric-card {
+.admin-shell .app-main { background: #f4f7fb; color: var(--hng-navy); }
+.admin-shell .app-content-header .row { row-gap: 10px; }
+.admin-shell .app-content-header .btn,
+.admin-shell .app-header .btn { font-size: 14px; border-radius: 9px; }
+.admin-shell .app-content-header h1 { letter-spacing: -.04em; }
+.metrics-row {
+  --bs-gutter-x: 0;
+  --bs-gutter-y: 0;
+  overflow: hidden;
   border: 1px solid var(--hng-border);
-  border-radius: 1.5rem;
-  box-shadow: var(--hng-shadow);
-  min-height: 130px;
+  border-radius: 14px;
+  background: var(--hng-border);
 }
+.metrics-row > div { padding: 0 1px 0 0; }
+.metrics-row > div:last-child { padding: 0; }
+.metrics-row .metric-card {
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: white !important;
+  height: 100%;
+}
+.metrics-row .inner { padding: 16px 20px; }
+.metrics-row .inner p { font-size: 13px; }
 
 .metric-card .inner p {
   color: var(--hng-muted);
@@ -150,24 +168,27 @@ html, body {
 }
 
 .metric-card .inner h3 {
-  font-size: clamp(1.65rem, 3vw, 2.15rem);
-  font-weight: 800;
+  font-size: clamp(1.1rem, 1.8vw, 1.55rem);
+  font-family: 'Segoe UI', sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--hng-navy);
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
   letter-spacing: -0.04em;
 }
 
-.metric-card .icon {
-  color: rgba(23, 50, 77, 0.18);
-}
-
-.metric-card.bg-info-subtle { background: linear-gradient(135deg, #eef7ff, #f8fbff) !important; }
-.metric-card.bg-success-subtle { background: linear-gradient(135deg, #edf9f2, #f8fffb) !important; }
-.metric-card.bg-warning-subtle { background: linear-gradient(135deg, #fff9ea, #fffdf5) !important; }
-.metric-card.bg-danger-subtle { background: linear-gradient(135deg, #fff1f1, #fff9f9) !important; }
+.metric-card .icon { display: none; }
+.admin-shell .admin-card .card-header { background: white; padding: 16px 18px; }
+.admin-shell .admin-card .card-title { float: none; font-size: 17px; letter-spacing: -.03em; }
+#orders .card-title { display: inline-block; }
+.admin-shell .admin-card .card-header p { margin-top: 4px; }
+.admin-shell .app-content [id] { scroll-margin-top: 76px; }
 
 .admin-card {
   border: 1px solid var(--hng-border);
-  border-radius: 1.5rem;
-  box-shadow: var(--hng-shadow);
+  border-radius: 14px;
+  box-shadow: none !important;
   overflow: hidden;
 }
 
@@ -268,9 +289,9 @@ html, body {
 }
 
 @media (max-width: 767.98px) {
-  .metric-card {
-    min-height: 112px;
-  }
+  .metrics-row .inner { padding: 12px; }
+  .admin-shell .app-header .btn { font-size: 13px; padding: 7px 9px; }
+  .admin-shell .app-content-header h1 { font-size: 20px; }
 
   .admin-preview {
     min-height: 220px;
@@ -286,6 +307,20 @@ html, body {
   font: 600 14px Consolas, monospace;
 }
 #orders .form-select { width: auto; flex: 1 1 135px; }
+#orders .admin-table { font-size: 14px; }
+#orders .admin-table th { white-space: nowrap; color: var(--hng-muted); font-size: 13px; }
+#orders .admin-table td:nth-child(10) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+#orders .admin-table tr:has(.receipt-state.failed) { border-inline-start: 3px solid #b42338; }
+@media (min-width: 768px) {
+  #orders:not(:has(#allOrderColumns:checked)) tr > :is(:nth-child(3), :nth-child(4), :nth-child(7), :nth-child(8)) { display: none; }
+  #orders .admin-table tr > :nth-child(10) { text-align: right; }
+  #orders .admin-table tr > :last-child { position: sticky; right: 0; background-color: white; }
+  #orders .admin-table tr > :first-child { padding-left: 18px; }
+}
+@media (max-width: 1199.98px) {
+  .metrics-row > div:nth-child(-n+2) { padding-bottom: 1px; }
+  .metrics-row > div:nth-child(2) { padding-right: 0; }
+}
 #orders .table-responsive { max-height: 65vh; }
 #orders thead { position: sticky; top: 0; z-index: 2; }
 #orders td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
