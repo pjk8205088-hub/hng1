@@ -257,6 +257,7 @@ function formatCurrency(value) {
 }
 
 function paymentLabel(method) {
+  if (method === 'paypal') return 'PayPal';
   return method === 'pix' ? 'PIX' : '신용카드';
 }
 
@@ -341,13 +342,31 @@ function toast(message, type = 'primary') {
   toastEl.addEventListener('hidden.bs.toast', () => toastEl.remove(), { once: true });
 }
 
+function orderMethod(order) {
+  return order.provider === 'paypal' || order.paypalOrderId ? 'paypal' : order.paymentMethod;
+}
+
+const receiptLabels = { sent: '발송 접수', pending: '발송 중', failed: '발송 오류', none: '기록 없음' };
+function receiptState(order) {
+  const status = order.confirmationEmailStatus;
+  if (status === 'sent') return 'sent';
+  if (['sending', 'queued', 'pending'].includes(status)) return 'pending';
+  return ['failed', 'invalid_email', 'not_configured'].includes(status) ? 'failed' : 'none';
+}
+
 function getFilteredOrders() {
+  const receipt = document.getElementById('receiptFilter').value;
   const query = (el.globalSearch?.value || '').trim().toLowerCase();
   const status = el.statusFilter?.value || 'all';
   const payment = el.paymentFilter?.value || 'all';
 
   return state.orders.filter((order) => {
+    if (receipt !== 'all' && receiptState(order) !== receipt) return false;
+    if (payment !== 'all' && orderMethod(order) !== payment) return false;
+    if (status !== 'all' && order.status !== status) return false;
+    if (!query) return true;
     const haystack = [
+      order.paypalOrderId, order.providerPaymentId,
       order.id,
       order.customer,
       order.whatsapp,
@@ -356,32 +375,29 @@ function getFilteredOrders() {
       productCopyForAdmin(order.plan),
       order.arrival,
       order.referralCode,
-      paymentLabel(order.paymentMethod),
+      paymentLabel(orderMethod(order)),
       statusLabel(order.status),
     ].join(' ').toLowerCase();
 
-    const matchesQuery = !query || haystack.includes(query);
-    const matchesStatus = status === 'all' || order.status === status;
-    const matchesPayment = payment === 'all' || order.paymentMethod === payment;
-    return matchesQuery && matchesStatus && matchesPayment;
+    return haystack.includes(query);
   });
 }
 
 function renderMetrics() {
   const totalOrders = state.orders.length;
   const revenue = state.orders.reduce((sum, order) => sum + (order.status === 'refunded' ? 0 : Number(order.amount || 0)), 0);
-  const pixOrders = state.orders.filter((order) => order.paymentMethod === 'pix').length;
-  const cardOrders = state.orders.filter((order) => order.paymentMethod === 'card').length;
+  const paypalOrders = state.orders.filter(order => orderMethod(order) === 'paypal').length;
   const refundedOrders = state.orders.filter((order) => order.status === 'refunded').length;
 
   el.metricOrders.textContent = String(totalOrders);
   el.metricRevenue.textContent = formatCurrency(revenue);
-  el.metricPayments.textContent = `${pixOrders} / ${cardOrders}`;
+  el.metricPayments.textContent = `${paypalOrders} / ${totalOrders - paypalOrders}`;
   el.metricRefunds.textContent = String(refundedOrders);
 }
 
 function renderOrders() {
   const rows = getFilteredOrders();
+  document.getElementById('orderCount').textContent = `${rows.length} / ${state.orders.length}건`;
   if (!rows.length) {
     el.ordersBody.innerHTML = '<tr><td colspan="12" class="text-center text-secondary py-4">주문 내역이 없습니다.</td></tr>';
     return;
@@ -389,12 +405,12 @@ function renderOrders() {
 
   el.ordersBody.innerHTML = rows.map((order) => `
     <tr>
-      <td class="fw-semibold">${order.id}</td>
+      <td class="fw-semibold">${order.id}<small class="receipt-state ${receiptState(order)}">메일 · ${receiptLabels[receiptState(order)]}</small></td>
       <td>${order.customer}</td>
       <td><a href="https://wa.me/${sanitizeDigits(order.whatsapp)}" target="_blank" rel="noreferrer">${order.whatsapp}</a></td>
       <td><a href="mailto:${order.email}">${order.email}</a></td>
       <td>${productCopyForAdmin(order.plan)}</td>
-      <td><span class="badge badge-soft ${paymentBadgeClass(order.paymentMethod)}">${paymentLabel(order.paymentMethod)}</span></td>
+      <td><span class="badge badge-soft ${paymentBadgeClass(orderMethod(order))}">${paymentLabel(orderMethod(order))}</span></td>
       <td><span class="text-uppercase fw-semibold">${order.referralCode}</span></td>
       <td>${order.arrival || '—'}</td>
       <td>${order.paymentDate}</td>
@@ -551,7 +567,7 @@ function exportCsv() {
       order.whatsapp,
       order.email,
       order.plan,
-      paymentLabel(order.paymentMethod),
+      paymentLabel(orderMethod(order)),
       order.referralCode,
       order.arrival || '—',
       order.paymentDate,
@@ -606,7 +622,7 @@ function openOrderDetails(orderId) {
         <div class="fw-semibold">${order.id}</div>
         <div class="small text-secondary mt-2">플랜: ${productCopyForAdmin(order.plan)}</div>
         <div class="small text-secondary">코드: ${order.referralCode}</div>
-        <div class="small text-secondary">결제: ${paymentLabel(order.paymentMethod)} • ${order.paymentDate}</div>
+        <div class="small text-secondary">결제: ${paymentLabel(orderMethod(order))} • ${order.paymentDate}</div>
       </div>
     </div>
     <div class="col-md-4">
@@ -624,7 +640,7 @@ function openOrderDetails(orderId) {
     <div class="col-md-4">
       <div class="p-3 bg-white border rounded-4 h-100">
         <div class="text-secondary small">결제수단</div>
-        <div class="mt-2"><span class="badge badge-soft ${paymentBadgeClass(order.paymentMethod)}">${paymentLabel(order.paymentMethod)}</span></div>
+        <div class="mt-2"><span class="badge badge-soft ${paymentBadgeClass(orderMethod(order))}">${paymentLabel(orderMethod(order))}</span></div>
       </div>
     </div>
   `;
@@ -818,7 +834,7 @@ function openCodeDetails(code) {
       <tr>
         <td>${order.customer}</td>
         <td>${productCopyForAdmin(order.plan)}</td>
-        <td>${paymentLabel(order.paymentMethod)}</td>
+        <td>${paymentLabel(orderMethod(order))}</td>
         <td>${order.paymentDate}</td>
         <td class="text-end fw-semibold">${formatCurrency(order.amount)}</td>
       </tr>
@@ -873,7 +889,14 @@ function bindEvents() {
   document.getElementById('exportCsvTop').addEventListener('click', exportCsv);
   document.getElementById('exportCsvInline').addEventListener('click', exportCsv);
 
-  document.getElementById('globalSearch').addEventListener('input', renderOrders);
+  const mobileSearch = document.getElementById('mobileOrderSearch');
+  for (const field of [el.globalSearch, mobileSearch]) {
+    field.addEventListener('input', () => {
+      el.globalSearch.value = mobileSearch.value = field.value;
+      renderOrders();
+    });
+  }
+  document.getElementById('receiptFilter').addEventListener('change', renderOrders);
   document.getElementById('statusFilter').addEventListener('change', renderOrders);
   document.getElementById('paymentFilter').addEventListener('change', renderOrders);
   el.memberSearch?.addEventListener('input', renderMembers);

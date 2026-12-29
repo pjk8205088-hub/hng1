@@ -11,7 +11,6 @@ const port = Number(process.env.PORT || 3000);
 const sessionTtlMs = 8 * 60 * 60 * 1000;
 const sessions = new Map();
 const planNames = new Map([
-  ['consultation-30', 'Consulta de adaptação em Seul (30 minutos)'],
   ['basic', 'Plano Basic'],
   ['standard', 'Plano Standard'],
   ['all-in', 'Plano All-In'],
@@ -134,7 +133,6 @@ function resolvePlan(value) {
   }
   const name = planNames.get(key);
   if (!name || process.env.HNG_PRICES_APPROVED !== 'true') return null;
-  if (key === 'consultation-30') return { name, amount: 1, testOnly: false };
   const variable = { basic: 'HNG_BASIC_PRICE_BRL', standard: 'HNG_STANDARD_PRICE_BRL', 'all-in': 'HNG_ALLIN_PRICE_BRL' }[key];
   const amount = Number(process.env[variable]);
   return Number.isFinite(amount) && amount > 0 ? { name, amount, testOnly: false } : null;
@@ -493,7 +491,7 @@ async function handleApi(req, res, pathname) {
       whatsapp: cleanText(body.whatsapp || body.phone, 80),
       email: cleanText(body.email, 160),
       plan: selectedPlan.name,
-      paymentMethod: body.paymentMethod === 'card' ? 'card' : 'pix',
+      paymentMethod: body.paymentMethod === 'paypal' ? 'paypal' : body.paymentMethod === 'card' ? 'card' : 'pix',
       paymentDate: cleanText(body.paymentDate, 40) || now.toLocaleString('pt-BR'),
       arrival: cleanText(body.arrival, 120),
       amount: selectedPlan.amount,

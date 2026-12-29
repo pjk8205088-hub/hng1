@@ -280,3 +280,43 @@ html, body {
     min-width: 100%;
   }
 }
+
+#orderCount {
+  color: #1765bd;
+  font: 600 14px Consolas, monospace;
+}
+#orders .form-select { width: auto; flex: 1 1 135px; }
+#orders .table-responsive { max-height: 65vh; }
+#orders thead { position: sticky; top: 0; z-index: 2; }
+#orders td:first-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.receipt-state {
+  display: block;
+  margin-top: 4px;
+  padding-left: 7px;
+  border-left: 3px solid;
+  color: #526781;
+  font-size: 12px;
+}
+.receipt-state.sent { color: #087359; }
+.receipt-state.failed { color: #b42338; }
+.receipt-state.pending { color: #1765bd; }
+@media (max-width: 767.98px) {
+  #orders .card-header { flex-direction: column; gap: 12px; }
+  #orders .card-header > div { width: 100%; }
+  #orders .form-select, #orders input, #orders button { min-height: 42px; }
+  #orders .admin-table { min-width: 0; }
+  #orders thead { display: none; }
+  #orders tbody, #orders table { display: block; width: 100%; }
+  #orders tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px;
+    border-bottom: 1px solid var(--hng-border);
+  }
+  #orders tbody td { padding: 5px; border: 0; overflow-wrap: anywhere; white-space: normal; }
+  #orders td:nth-child(3), #orders td:nth-child(4), #orders td:nth-child(6),
+  #orders td:nth-child(7), #orders td:nth-child(8), #orders td:nth-child(9) { display: none; }
+  #orders td:nth-child(11) { grid-area: 1 / 2; }
+  #orders td:nth-child(10) { grid-area: 2 / 2; text-align: right; }
+  #orders td:nth-child(5), #orders td:last-child { grid-column: 1 / -1; }
+}

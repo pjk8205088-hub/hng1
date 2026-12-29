@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@4.8.5/dist/css/adminlte.min.css">
-  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/admin.css?v=orders3">
 </head>
 <body class="layout-fixed sidebar-expand-lg bg-body-tertiary admin-shell">
 <section class="admin-auth-screen" id="adminAuthScreen" aria-labelledby="adminAuthTitle">
@@ -133,7 +133,7 @@
           <div class="col-6 col-xl-3">
             <div class="small-box bg-warning-subtle metric-card">
               <div class="inner">
-                <p>PIX / 카드</p>
+                <p>PayPal / 기타 결제수단</p>
                 <h3 id="metricPayments">0 / 0</h3>
               </div>
               <div class="icon"><i class="bi bi-credit-card-2-front"></i></div>
@@ -155,20 +155,31 @@
             <div class="card card-outline card-primary shadow-sm admin-card">
               <div class="card-header d-flex align-items-center justify-content-between gap-3 flex-wrap">
                 <div>
-                  <h3 class="card-title fw-bold mb-1">주문 및 결제</h3>
+                  <h3 class="card-title fw-bold mb-1">주문 및 결제 <small id="orderCount" aria-live="polite"></small></h3>
                   <p class="text-secondary small mb-0">고객, 결제수단, 추천인 코드 및 환불 상태를 확인하세요.</p>
                 </div>
                 <div class="d-flex gap-2 flex-wrap">
-                  <select class="form-select form-select-sm" id="statusFilter" style="min-width: 150px;">
+                  <input class="form-control form-control-sm d-md-none" id="mobileOrderSearch" type="search" aria-label="주문 검색" placeholder="주문번호, 고객명, 이메일 검색">
+                  <select class="form-select form-select-sm" id="statusFilter" aria-label="결제 상태">
                     <option value="all">전체 상태</option>
+                    <option value="partially_refunded">부분 환불</option>
+                    <option value="refund_pending">환불 대기</option>
                     <option value="paid">결제 완료</option>
                     <option value="pending">결제 대기</option>
                     <option value="refunded">환불 완료</option>
                   </select>
-                  <select class="form-select form-select-sm" id="paymentFilter" style="min-width: 150px;">
+                  <select class="form-select form-select-sm" id="paymentFilter" aria-label="결제수단">
                     <option value="all">전체 결제수단</option>
+                    <option value="paypal">PayPal</option>
                     <option value="pix">PIX</option>
                     <option value="card">신용카드</option>
+                  </select>
+                  <select class="form-select form-select-sm" id="receiptFilter" aria-label="확인 메일 상태">
+                    <option value="all">전체 확인 메일</option>
+                    <option value="sent">발송 접수</option>
+                    <option value="pending">발송 중</option>
+                    <option value="failed">발송 오류</option>
+                    <option value="none">기록 없음</option>
                   </select>
                   <button class="btn btn-sm btn-outline-primary" type="button" id="exportCsvInline"><i class="bi bi-download me-1"></i>CSV</button>
                 </div>
@@ -645,7 +656,7 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.8.5/dist/js/adminlte.min.js"></script>
-<script src="/admin.js?v=20261218-email-history"></script>
+<script src="/admin.js?v=orders3"></script>
 <script src="/admin-ko.js?v=20261103-h1"></script>
 </body>
 </html>
