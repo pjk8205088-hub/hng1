@@ -18,12 +18,9 @@ html, body {
     #f4f7fb;
 }
 
-.admin-shell .app-wrapper {
+.admin-shell:not(.is-authenticated) .app-wrapper,
+.admin-auth-screen[hidden] {
   display: none;
-}
-
-.admin-shell.is-authenticated .app-wrapper {
-  display: block;
 }
 
 .admin-auth-screen {
@@ -182,6 +179,15 @@ html, body {
 .admin-shell .admin-card .card-header { background: white; padding: 16px 18px; }
 .admin-shell .admin-card .card-title { float: none; font-size: 17px; letter-spacing: -.03em; }
 #orders .card-title { display: inline-block; }
+#orders .order-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+#orders .order-tools .form-select { width: auto; flex: 1 1 auto; }
+#orders .order-tools button { white-space: nowrap; }
+#orders .card-header::after { display: none; }
+@media (max-width: 767.98px) {
+  #orders .order-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #orders .order-tools .form-select { width: 100%; min-width: 0; }
+  #mobileOrderSearch { grid-column: 1 / -1; }
+}
 .admin-shell .admin-card .card-header p { margin-top: 4px; }
 .admin-shell .app-content [id] { scroll-margin-top: 76px; }
 
@@ -306,7 +312,6 @@ html, body {
   color: #1765bd;
   font: 600 14px Consolas, monospace;
 }
-#orders .form-select { width: auto; flex: 1 1 135px; }
 #orders .admin-table { font-size: 14px; }
 #orders .admin-table th { white-space: nowrap; color: var(--hng-muted); font-size: 13px; }
 #orders .admin-table td:nth-child(10) { white-space: nowrap; font-variant-numeric: tabular-nums; }

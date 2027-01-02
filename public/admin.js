@@ -397,7 +397,8 @@ function renderMetrics() {
 
 function renderOrders() {
   const rows = getFilteredOrders();
-  document.getElementById('orderCount').textContent = `${rows.length} / ${state.orders.length}건`;
+  document.getElementById('orderCount').textContent = rows.length === state.orders.length
+    ? `${rows.length}건` : `${rows.length} / ${state.orders.length}건`;
   if (!rows.length) {
     el.ordersBody.innerHTML = '<tr><td colspan="12" class="text-center text-secondary py-4">주문 내역이 없습니다.</td></tr>';
     return;
@@ -883,10 +884,8 @@ function bindEvents() {
     window.location.reload();
   });
 
-  document.getElementById('newPartnerBtn').addEventListener('click', () => openPartnerForm());
   document.getElementById('newPartnerMiniBtn').addEventListener('click', () => openPartnerForm());
 
-  document.getElementById('exportCsvTop').addEventListener('click', exportCsv);
   document.getElementById('exportCsvInline').addEventListener('click', exportCsv);
 
   const mobileSearch = document.getElementById('mobileOrderSearch');
