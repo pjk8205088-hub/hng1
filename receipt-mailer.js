@@ -14,6 +14,7 @@ function createReceiptMailer({ env, save, buildEmail, fetchImpl = fetch, now = D
       order.confirmationEmailStatus = 'review_required'; save(); return;
     }
     if (!env.RESEND_API_KEY || !env.HNG_EMAIL_FROM) {
+      console.error("[receipt-mailer] Email not configured: missing RESEND_API_KEY or HNG_EMAIL_FROM. Set them in Railway environment variables.");
       order.confirmationEmailStatus = 'not_configured';
       order.confirmationEmailError = { code: 'missing_email_configuration' };
       save(); return;
